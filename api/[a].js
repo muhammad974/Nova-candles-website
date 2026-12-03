@@ -3,8 +3,21 @@
 const crypto=require('crypto');
 const seed=require('./_seed.json');
 const DELIVERY={cod:{Karachi:200,default:300},online:{Karachi:150,default:200},freeOver:null,codFee:0}; // keep same as CONFIG.delivery on the site
-const URL_=process.env.KV_REST_API_URL||process.env.UPSTASH_REDIS_REST_URL,TOK=process.env.KV_REST_API_TOKEN||process.env.UPSTASH_REDIS_REST_TOKEN;
-const R=async(...c)=>{if(!URL_||!TOK)throw new Error('Database not connected');const r=await fetch(URL_,{method:'POST',headers:{Authorization:'Bearer '+TOK},body:JSON.stringify(c)});const j=await r.json();if(j.error)throw new Error(j.error);return j.result};
+const find=(...n)=>{const k=Object.keys(process.env).find(k=>n.some(x=>k===x||k.endsWith('_'+x)));return k?process.env[k]:undefined}; // works with any custom prefix
+const URL_=find('KV_REST_API_URL','UPSTASH_REDIS_REST_URL'),TOK=find('KV_REST_API_TOKEN','UPSTASH_REDIS_REST_TOKEN');
+const REDIS=find('REDIS_URL'); // Redis Cloud / any standard redis:// or rediss:// URL (no npm package needed)
+const net=require('net'),tls=require('tls');
+function parse(b,o){if(o>=b.length)return null;const t=String.fromCharCode(b[o]),e=b.indexOf('\r\n',o);if(e<0)return null;const l=b.toString('utf8',o+1,e);
+ if(t==='+')return[l,e+2];if(t==='-')return[new Error(l),e+2];if(t===':')return[+l,e+2];
+ if(t==='$'){const n=+l;if(n<0)return[null,e+2];if(b.length<e+2+n+2)return null;return[b.toString('utf8',e+2,e+2+n),e+2+n+2]}
+ if(t==='*'){const n=+l;let q=e+2;const a=[];for(let k=0;k<n;k++){const r=parse(b,q);if(!r)return null;a.push(r[0]);q=r[1]}return[a,q]}return[null,e+2]}
+const enc=a=>Buffer.concat([Buffer.from('*'+a.length+'\r\n'),...a.map(x=>{const b=Buffer.from(String(x));return Buffer.concat([Buffer.from('$'+b.length+'\r\n'),b,Buffer.from('\r\n')])})]);
+function tcp(c){return new Promise((ok,no)=>{const u=new URL(REDIS),sec=u.protocol==='rediss:',o={host:u.hostname,port:+u.port||6379,servername:u.hostname},s=sec?tls.connect(o):net.connect(o),need=u.password?2:1;let buf=Buffer.alloc(0),got=[],done=false;
+ const fin=(f,v)=>{if(done)return;done=true;clearTimeout(t);s.destroy();f(v)},t=setTimeout(()=>fin(no,new Error('Database timeout')),8000);
+ s.on('error',e=>fin(no,e));
+ s.on(sec?'secureConnect':'connect',()=>{if(u.password)s.write(enc(['AUTH',decodeURIComponent(u.username||'default'),decodeURIComponent(u.password)]));s.write(enc(c))});
+ s.on('data',d=>{buf=Buffer.concat([buf,d]);let r;while((r=parse(buf,0))){buf=buf.subarray(r[1]);if(r[0] instanceof Error)return fin(no,r[0]);got.push(r[0]);if(got.length===need)return fin(ok,got[need-1])}})})}
+const R=async(...c)=>{if(URL_&&TOK){const r=await fetch(URL_,{method:'POST',headers:{Authorization:'Bearer '+TOK},body:JSON.stringify(c)});const j=await r.json();if(j.error)throw new Error(j.error);return j.result}if(REDIS)return tcp(c);throw new Error('Database not connected')};
 const b64=s=>Buffer.from(s).toString('base64url');
 const secret=()=>process.env.ADMIN_SECRET||crypto.createHash('sha256').update('nova'+(process.env.ADMIN_PASSWORD||'')).digest('hex');
 const sign=p=>{const d=b64(JSON.stringify(p));return d+'.'+crypto.createHmac('sha256',secret()).update(d).digest('base64url')};
