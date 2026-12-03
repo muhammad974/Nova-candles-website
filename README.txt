@@ -8,7 +8,6 @@ FOLDER KI TARTEEB
 index.html          Home page
 allcandles.html     All Candles (sab products, filter, search, sort)
 bulkorder.html      Bulk & wholesale orders
-product.html        Har product ka apna page (product.html?id=...). Products ki list isi file mein bhi hai, isliye badlav 5 pages mein ek jaisa karein.
 contact.html        Contact page (form + map)
 robots.txt          Google ke liye
 sitemap.xml         Google ke liye (domain badalna zaroori)
@@ -45,8 +44,8 @@ PRODUCTS BADALNE KA TAREEQA
 Har page mein PRODUCTS ki list hai (har product ek line). Naam, qeemat, sizes
 (Small/Medium/Large ki qeemat) wahan badlein. Photo badalni ho to images/products/
 mein usi naam se nayi photo rakh dein (4:5 portrait, 800x1000 behtar hai).
-Dhyan dein: products ki list paanch pages (index, allcandles, bulkorder, contact, product)
-mein hai, isliye badlav paancho mein ek jaisa karein.
+Dhyan dein: products ki list chaaron pages (index, allcandles, bulkorder, contact)
+mein hai, isliye badlav chaaron mein ek jaisa karein.
 
 APNE BANNERS LAGANE KA TAREEQA
 ------------------------------
