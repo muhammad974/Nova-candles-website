@@ -1,0 +1,1 @@
+{"rewrites":[{"source":"/media/:id","destination":"/api/image?id=:id"}]}

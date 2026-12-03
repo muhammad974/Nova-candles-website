@@ -18,9 +18,10 @@
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Scented Candles &amp; Candle Bouquets in Pakistan | NOVA Candles"><meta name="twitter:description" content="Shop premium scented candles, candle bouquets, floral &amp; dessert candles and gift sets from NOVA Candles in Karachi. Delivery across Pakistan, COD available."><meta name="twitter:image" content="https://www.example.com/images/og-image.jpg">
 <meta name="twitter:image:alt" content="NOVA Candles logo: More Than Just a Candle">
 <link rel="icon" type="image/png" href="images/favicon.png"><link rel="apple-touch-icon" href="images/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="images/banners/banner-1-nova-800.webp" imagesrcset="images/banners/banner-1-nova-800.webp 800w, images/banners/banner-1-nova-1200.webp 1200w, images/banners/banner-1-nova.webp 1600w" imagesizes="100vw" fetchpriority="high">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Poppins:wght@300;400;500&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Poppins:wght@300;400;500&display=swap"></noscript>
+<link rel="stylesheet" href="icons.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Store", "@id": "https://www.example.com/#business", "name": "NOVA Candles", "description": "Aesthetic scented candles, floral and dessert candles, candle bouquets and candle gift sets from Karachi, Pakistan.", "url": "https://www.example.com/", "telephone": "+923319222730", "address": {"@type": "PostalAddress", "addressLocality": "Karachi", "addressRegion": "Sindh", "addressCountry": "PK"}, "sameAs": ["https://www.instagram.com/shopnovacandles/"]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "@id": "https://www.example.com/#website", "name": "NOVA Candles", "url": "https://www.example.com/", "inLanguage": "en-PK", "publisher": {"@id": "https://www.example.com/#business"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How can I place an order?", "acceptedAnswer": {"@type": "Answer", "text": "Add items to your bag, complete checkout and send your order to us on WhatsApp. We then confirm details with you."}}, {"@type": "Question", "name": "What payment methods are available?", "acceptedAnswer": {"@type": "Answer", "text": "Cash on Delivery, EasyPaisa and Online Bank Transfer (details shown at checkout)."}}, {"@type": "Question", "name": "How should I care for my candle?", "acceptedAnswer": {"@type": "Answer", "text": "Trim the wick to about 5 mm before each burn, keep away from drafts and flammable items, and never leave a burning candle unattended."}}, {"@type": "Question", "name": "Which cities do you deliver to?", "acceptedAnswer": {"@type": "Answer", "text": "We deliver across Pakistan."}}, {"@type": "Question", "name": "What are the delivery charges?", "acceptedAnswer": {"@type": "Answer", "text": "Delivery is Rs. 200 in Karachi and Rs. 300 in the rest of Pakistan with Cash on Delivery. Pay online via EasyPaisa or bank transfer and delivery is Rs. 150 in Karachi and Rs. 200 elsewhere."}}, {"@type": "Question", "name": "How long does delivery take?", "acceptedAnswer": {"@type": "Answer", "text": "Once your order is confirmed, Karachi orders usually arrive within 2 to 4 working days and other cities within 4 to 7 working days. Candles are handmade, so busy seasons can take a little longer. We will confirm the exact timing with you on WhatsApp."}}, {"@type": "Question", "name": "Can I request a customized gift?", "acceptedAnswer": {"@type": "Answer", "text": "Yes! Add a gift message or any special request at checkout, or message us on WhatsApp with your idea (colours, scent, packaging) and we will tell you what is possible and the price. For larger quantities, see our Bulk Orders page."}}, {"@type": "Question", "name": "What is your return or exchange policy?", "acceptedAnswer": {"@type": "Answer", "text": "Every candle is handmade for you, so we cannot accept returns or exchanges for a change of mind. If your order arrives damaged or incorrect, message us on WhatsApp within 24 hours of delivery with clear photos and we will arrange a replacement."}}]}</script>
@@ -300,6 +301,41 @@ body.lock{overflow:hidden}
 .ad-row .mini{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}.ad-row .mini button{font-size:.74rem;padding:5px 12px;border:1px solid var(--sand);border-radius:30px;transition:.25s}.ad-row .mini button:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
 .ad-empty{color:var(--soft);font-size:.85rem}.ad-note{font-size:.74rem;color:var(--soft);text-align:center;margin:4px 0 14px}.ad-links{display:flex;justify-content:center;gap:20px;font-size:.84rem;padding-bottom:10px}.ad-links a{text-decoration:underline;color:var(--ink)}.ad-links a:hover{color:var(--rose)}
 @keyframes pop{from{transform:scale(.3);opacity:0}}
+
+/* ===== PERFORMANCE / ACCESSIBILITY FIXES ===== */
+:root{--rose-d:#8a4a44;--soft:#65524e;--wa:#0f7a3f}
+/* contrast: pink stays for decoration; text and white-on-pink use the darker rose, WhatsApp green is darker */
+.lab,.nudge,.st,.smp,.who .vf,.fn,.cn-eye,.cn-rot span,.cn-go,.ac-count,.rctl>button{color:var(--rose-d)}
+.smp{border-color:var(--rose-d)}
+.links a:hover,.ml a:hover,.cp .mbs:hover,.q button:hover,.seoi a:hover,.ad-links a:hover,.cn-links a:hover,.ac-clear:hover,.sb-f button:hover{color:var(--rose-d)}
+.bdg,#accBtn .bdg,.tag .sale,.wl[aria-pressed=true],.fi.on .fx,.qv-s.on::after,.btn:hover,#top:hover,#drX:hover,#adX:hover,.abv li:hover i,.rctl>button:hover,a.cn-card:hover>i:first-child,.cn-topic:hover>i{background:var(--rose-d);color:#fff}
+.btn.wa,.wf{background:var(--wa);color:#fff}.btn.wa:hover{background:#0b5f31}
+.annl a:hover{color:#f3c9c4}
+/* touch targets: every control has a 24px+ hit area (dots draw the visible dot with ::before) */
+.dots{gap:0}
+.dots button,.rdots button{position:relative;width:24px;height:24px;padding:0;border-radius:0;background:none;transition:none}
+.dots button::before,.rdots button::before{content:"";position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:5px;background:rgba(255,255,255,.75);transition:transform .3s,background-color .3s}
+.rdots button::before{width:8px;height:8px;margin:-4px 0 0 -4px;background:var(--sand)}
+.dots button.on,.rdots button.on{width:24px;background:none;border-radius:0}
+.dots button.on::before{transform:scaleX(2.6);background:var(--rose)}
+.rdots button.on::before{transform:scaleX(3.25);background:var(--rose-d)}
+.rdots{gap:0;max-width:100%}
+.ms a{display:inline-block;padding:8px 6px}
+/* animations that run on the compositor only (transform / opacity) */
+.wf{animation:none;isolation:isolate}
+.wf::before{content:"";position:absolute;inset:0;border-radius:50%;background:var(--wa);z-index:-1;animation:wfp 3s ease-out infinite}
+@keyframes wfp{0%{transform:scale(1);opacity:.5}70%,100%{transform:scale(1.7);opacity:0}}
+.rv-pre{opacity:0;transform:translateY(32px);transition:opacity .8s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1)}
+.rv-pre.rv-in{opacity:1;transform:none}
+@keyframes gin{from{opacity:0;transform:translateY(20px)}}
+/* reserve space for text that JavaScript fills in, so nothing jumps */
+.ben{min-height:72px}
+@media(max-width:600px){.ben{min-height:150px}}
+.bk-step b{color:var(--rose-d);border-color:var(--rose-d)}
+#bkRange{height:24px;min-height:24px}
+.cn-go{display:inline-flex;align-items:center;min-height:24px}
+@media(max-width:700px){.rdots{order:-1;flex:0 0 100%;justify-content:center}}
+@media(prefers-reduced-motion:reduce){.wf::before,.rv-pre{animation:none!important;transition:none!important}.rv-pre{opacity:1;transform:none}}
 </style>
 </head>
 <body data-page="home">
@@ -307,22 +343,22 @@ body.lock{overflow:hidden}
 <noscript><div style="padding:24px;text-align:center;font-family:sans-serif"><strong>NOVA Candles</strong>: premium scented candles, candle bouquets and gift sets in Karachi, Pakistan. Please enable JavaScript to browse and order, or message us on <a href="https://wa.me/923319222730">WhatsApp</a> or <a href="https://www.instagram.com/shopnovacandles/">Instagram</a>.</div></noscript>
 <div id="pgb"></div>
 <div class="ann"><div class="wrap annr"><div class="annl"><a target="_blank" rel="noopener" href="https://www.instagram.com/shopnovacandles/" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a><a data-wa="hi" href="#" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a><a id="fbL" hidden target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a></div>
-<div class="anc"><button class="an" id="annP" aria-label="Previous message"><i class="fa-solid fa-chevron-left"></i></button><p id="annT" aria-live="polite"></p><button class="an" id="annN" aria-label="Next message"><i class="fa-solid fa-chevron-right"></i></button></div><div></div></div></div>
+<div class="anc"><button class="an" id="annP" aria-label="Previous message"><i class="fa-solid fa-chevron-left"></i></button><p id="annT" aria-live="polite">Scented &amp; Decorative Candles | Made for Gifting</p><button class="an" id="annN" aria-label="Next message"><i class="fa-solid fa-chevron-right"></i></button></div><div></div></div></div>
 <header id="hd"><div class="wrap nav"><div class="nl"><button class="ham" id="hamBtn" aria-label="Open menu"><i class="fa-solid fa-bars"></i></button><button id="srchBtn" aria-label="Search products"><i class="fa-solid fa-magnifying-glass"></i></button></div>
-<a href="#home" class="logo" data-go="home" aria-label="NOVA Candles home"><img data-logo src="images/logo.png" alt="NOVA Candles logo" width="760" height="300"></a>
+<a href="#home" class="logo" data-go="home" aria-label="NOVA Candles home"><img data-logo src="images/logo.webp" alt="NOVA Candles logo" width="300" height="118"></a>
 <div class="ic"><button id="accBtn" aria-label="My account" aria-haspopup="dialog"><i class="fa-regular fa-user"></i><span class="bdg" id="wbdg" hidden>0</span></button><button id="bagBtn" aria-label="Open bag"><i class="fa-solid fa-bag-shopping"></i><span class="bdg" id="bdg">0</span></button></div></div>
 <nav class="links" aria-label="Main"><a href="allcandles.html">All Candles</a><div class="dd"><button class="ddb" aria-expanded="false">Scented Candles <i class="fa-solid fa-chevron-down"></i></button><div class="mega sm"><div class="mg"><a href="#shop" data-filter="scented">All Scented Candles <i class="fa-solid fa-arrow-right-long"></i></a><a href="#shop" data-filter="dessert">Dessert Candles <i class="fa-solid fa-arrow-right-long"></i></a><a href="#shop" data-filter="bouquets">Floral &amp; Bouquets <i class="fa-solid fa-arrow-right-long"></i></a><a href="#shop" data-filter="artistic">Artistic Candles <i class="fa-solid fa-arrow-right-long"></i></a></div></div></div><div class="dd"><button class="ddb" aria-expanded="false">Gift Sets <i class="fa-solid fa-chevron-down"></i></button><div class="mega sm"><div class="mg"><a href="#shop" data-filter="gifts">All Gift Sets <i class="fa-solid fa-arrow-right-long"></i></a><a href="#shop" data-filter="bouquets">Floral &amp; Bouquets <i class="fa-solid fa-arrow-right-long"></i></a></div></div></div><a href="bulkorder.html">Bulk Orders</a><div class="dd" ><button class="ddb" aria-expanded="false">Shop by Category <i class="fa-solid fa-chevron-down"></i></button>
 <div class="mega"><div class="mg"><p class="lab" style="margin-bottom:6px;letter-spacing:.3em">SHOP BY CATEGORY</p>
 <a href="allcandles.html">All Candles <i class="fa-solid fa-arrow-right-long"></i></a><a href="#shop" data-filter="dessert">Dessert Candles <i class="fa-solid fa-arrow-right-long"></i></a><a href="#shop" data-filter="bouquets">Floral &amp; Bouquets <i class="fa-solid fa-arrow-right-long"></i></a><a href="#shop" data-filter="artistic">Artistic Candles <i class="fa-solid fa-arrow-right-long"></i></a><a href="bulkorder.html">Bulk Orders <i class="fa-solid fa-arrow-right-long"></i></a></div>
 <div class="mp"><h3>Find your perfect candle.</h3><p>Handcrafted designs for your little moments of luxury.</p><a class="btn" href="#shop" data-go="shop">EXPLORE COLLECTION</a></div></div></div><a href="contact.html">Contact</a></nav></header>
 <aside class="mn" id="mn" aria-label="Menu"><button class="x" data-close aria-label="Close menu"><i class="fa-solid fa-xmark"></i></button>
-<div class="mlogo"><img data-logo src="images/logo.png" alt="NOVA Candles logo" width="760" height="300"></div><p class="lab mh">SHOP BY CATEGORY</p>
+<div class="mlogo"><img data-logo src="images/logo.webp" alt="NOVA Candles logo" width="300" height="118"></div><p class="lab mh">SHOP BY CATEGORY</p>
 <ul class="ml"><li><a href="allcandles.html">All Candles <i class="fa-solid fa-arrow-right-long"></i></a></li><li><a href="#shop" data-filter="dessert">Dessert Candles <i class="fa-solid fa-arrow-right-long"></i></a></li><li><a href="#shop" data-filter="bouquets">Floral &amp; Bouquets <i class="fa-solid fa-arrow-right-long"></i></a></li><li><a href="#shop" data-filter="artistic">Artistic Candles <i class="fa-solid fa-arrow-right-long"></i></a></li><li><a href="bulkorder.html">Bulk Orders <i class="fa-solid fa-arrow-right-long"></i></a></li></ul>
 <div class="mc"><h3>Find your perfect candle.</h3><p>Handcrafted designs for your little moments of luxury.</p><a class="btn" href="#shop" data-go="shop">EXPLORE COLLECTION</a>
 <div class="ms"><a href="#home" data-go="home">Home</a><a href="#about" data-go="about">About</a><a href="contact.html">Contact</a></div></div></aside>
 
 <main id="main" class="view on">
-<section class="hero hero-full" id="home" style="padding:0;background:none"><div><h1 class="vh">NOVA Candles: Scented and Decorative Candles in Pakistan</h1><div class="sl" id="sl" role="region" aria-roledescription="carousel" aria-label="Featured collections"></div></div></section>
+<section class="hero hero-full" id="home" style="padding:0;background:none"><div><h1 class="vh">NOVA Candles: Scented and Decorative Candles in Pakistan</h1><div class="sl" id="sl" role="region" aria-roledescription="carousel" aria-label="Featured collections"><a class="sd on" href="#shop" data-filter="all" aria-label="NOVA Candles (1 of 3)"><img src="images/banners/banner-1-nova-800.webp" srcset="images/banners/banner-1-nova-800.webp 800w, images/banners/banner-1-nova-1200.webp 1200w, images/banners/banner-1-nova.webp 1600w" sizes="100vw" alt="NOVA Candles. Light up your moment." width="1600" height="900" fetchpriority="high" decoding="async"></a></div></div></section>
 <div class="mq" aria-hidden="true"><div class="mt"><span>Scented Candles</span><span>Candle Bouquets</span><span>Floral Candles</span><span>Gift Sets</span><span>Made for Gifting</span><span>Karachi, Pakistan</span><span>Scented Candles</span><span>Candle Bouquets</span><span>Floral Candles</span><span>Gift Sets</span><span>Made for Gifting</span><span>Karachi, Pakistan</span></div></div>
 <div class="ben"><span><i class="fa-solid fa-feather"></i>Thoughtfully Crafted</span><span><i class="fa-solid fa-gem"></i>Beautifully Designed</span><span><i class="fa-solid fa-gift"></i>Made for Gifting</span><span><i class="fa-solid fa-truck"></i><span id="delCov"></span></span></div>
 
@@ -356,7 +392,7 @@ body.lock{overflow:hidden}
 
 <section id="reviews"><div class="wrap"><div class="ctr"><span class="lab">KIND WORDS</span><h2>Loved by Our Customers</h2><p>What our customers say about their NOVA moments.</p></div>
 <div class="rsum" id="rsum"></div>
-<div class="rcar" id="rcar" role="region" aria-roledescription="carousel" aria-label="Customer reviews"><div class="rvp" id="rvp" tabindex="0" aria-label="Customer reviews. Use left and right arrow keys to navigate."><div class="rtk" id="rtk"></div></div></div>
+<div class="rcar" id="rcar" role="region" aria-roledescription="carousel" aria-label="Customer reviews"><div class="rvp" id="rvp" tabindex="0" role="group" aria-label="Customer reviews. Use left and right arrow keys to navigate."><div class="rtk" id="rtk"></div></div></div>
 <div class="rbar"><span id="rbar"></span></div>
 <div class="rctl"><button id="rPrev" aria-label="Previous review"><i class="fa-solid fa-arrow-left-long"></i></button><div class="rdots" id="rdots"></div><button id="rNext" aria-label="Next review"><i class="fa-solid fa-arrow-right-long"></i></button><button id="rPlay" aria-pressed="false" aria-label="Pause auto-play"><i class="fa-solid fa-pause"></i></button><span class="rcnt" id="rcnt"></span></div>
 <div class="ctr" style="margin:34px 0 0"><a class="btn wa" data-wa="review" href="#"><i class="fa-brands fa-whatsapp"></i> Share Your Experience</a></div></div></section>
@@ -391,7 +427,7 @@ body.lock{overflow:hidden}
 <div class="wrap">
 <div class="fcta"><div><span class="lab">STAY GLOWING</span><h2>Light up someone's day.</h2><p>Pick your favourites and place your order now. We'll confirm every detail with you on WhatsApp.</p></div>
 <div><a class="btn wa" data-wa="hi" href="#"><i class="fa-brands fa-whatsapp"></i> Order Now</a><a class="btn o" target="_blank" rel="noopener" href="https://www.instagram.com/shopnovacandles/"><i class="fa-brands fa-instagram"></i> @shopnovacandles</a></div></div>
-<div class="fg"><div><div class="logo"><img data-logo src="images/logo.png" alt="NOVA Candles logo" width="760" height="300"></div><p style="color:var(--soft);margin-top:12px;max-width:320px">Aesthetic, beautifully designed scented candles that make everyday spaces feel special and gifting feel personal.</p>
+<div class="fg"><div><div class="logo"><img data-logo src="images/logo.webp" alt="NOVA Candles logo" width="300" height="118"></div><p style="color:var(--soft);margin-top:12px;max-width:320px">Aesthetic, beautifully designed scented candles that make everyday spaces feel special and gifting feel personal.</p>
 <div class="fsoc"><a target="_blank" rel="noopener" href="https://www.instagram.com/shopnovacandles/" aria-label="NOVA Candles on Instagram"><i class="fa-brands fa-instagram"></i></a><a data-wa="hi" href="#" aria-label="NOVA Candles on WhatsApp"><i class="fa-brands fa-whatsapp"></i></a></div><div class="chips"><span>Cash on Delivery</span><span>EasyPaisa</span><span>Bank Transfer</span></div></div>
 <div><h3>Shop</h3><a href="allcandles.html">Shop All</a><a href="#shop" data-filter="scented">Scented Candles</a><a href="#shop" data-filter="bouquets">Floral &amp; Bouquets</a><a href="#shop" data-filter="gifts">Gift Sets</a><a href="bulkorder.html">Bulk Orders</a></div>
 <div><h3>Support</h3><button data-pol="shipping">Shipping &amp; Delivery</button><button data-pol="returns">Returns &amp; Exchanges</button><button data-pol="privacy">Privacy Policy</button><button data-pol="terms">Terms &amp; Conditions</button><a href="contact.html">Contact Us</a></div>
@@ -403,17 +439,17 @@ body.lock{overflow:hidden}
 <aside class="dr" id="acd" aria-label="My account"><div class="dh"><div><h3>My Account</h3><small id="adSub"></small></div><button id="adX" aria-label="Close account"><i class="fa-solid fa-xmark"></i></button></div><div class="dl" id="adBody"></div></aside>
 <aside class="dr" id="dr" aria-label="Shopping bag"><div class="dh"><div><h3>Your Bag</h3><small id="dn"></small></div><button id="drX" aria-label="Close bag"><i class="fa-solid fa-xmark"></i></button></div><div class="dl" id="dl"></div><div class="df" id="df"></div></aside>
 <div class="mo" id="mo" role="dialog" aria-modal="true" aria-label="Product details"><div class="mb" id="mb"></div></div>
-<div class="sbp" id="so" role="dialog" aria-modal="true" aria-label="Search"><div class="wrap sb-in"><form class="sb-f" id="sbF" role="search"><input id="sq" type="search" placeholder="Search" autocomplete="off" aria-label="Search candles"><button type="submit" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></button></form><button type="button" class="xbtn sb-x" data-close aria-label="Close search"></button></div><div class="wrap"><div class="sb-sug" id="sbSug"></div><div class="sb-res" id="sr"></div><a class="sb-all" id="sbAll" href="allcandles.html" hidden></a></div></div>
+<div class="sbp" id="so" role="dialog" aria-modal="true" aria-label="Search"><div class="wrap sb-in"><form class="sb-f" id="sbF" role="search"><input id="sq" type="search" placeholder="Search" autocomplete="off" aria-label="Search candles"><button type="submit" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></button></form><button type="button" class="xbtn sb-x" data-close aria-label="Close search"></button></div><div class="wrap"><div class="sb-sug" id="sbSug"></div><div class="sb-res" id="sr"></div><a class="sb-all" id="sbAll" href="allcandles.html" hidden>View all candles</a></div></div>
 <a class="wf" data-wa="hi" href="#" aria-label="Chat on WhatsApp"><i class="fa-brands fa-whatsapp"></i><em>Chat with us</em></a>
 <div class="toast" id="toast" role="status"></div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+
 <script>
 /* ===== CONFIG: edit before launch (all values are SAMPLE placeholders) ===== */
 const CONFIG={
  whatsapp:"923319222730",          // intl format, no + or spaces
- email:"hello@your-domain.example", location:"Karachi, Pakistan",
+ email:"shopnovacandles@gmail.com", location:"Karachi, Pakistan",
  siteUrl:"",            // SEO: your live domain, e.g. "https://www.novacandles.pk/" (updates canonical, og:url, schema)
  catalogIsReal:false,  // SEO: set true ONLY when PRODUCTS holds your real catalog, to add Product schema
  homeLimit:4, // products shown on the homepage before "View All Products"
@@ -431,7 +467,8 @@ const CONFIG={
  promo:{heading:"A Little Glow Goes a Long Way.",img:"images/products/lavender-flower-gel-candle.jpg"},
  images:{hero:"images/products/ivory-gold-pearl-candle.jpg",about:"images/products/rose-candle-bouquet.jpg",about2:"images/products/strawberry-layer-candle.jpg",gift:"images/products/lavender-flower-gel-candle.jpg"}
 };
-const U=(id,w=800)=>/^(data:|https?:|[\w./-]+\.(jpe?g|png|webp)$)/i.test(id)?id:`https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=75`;
+const WP=s=>s.replace(/^(images\/(?:products|collections|banners)\/[\w-]+)\.jpe?g$/i,"$1.webp");
+const U=(id,w=800)=>/^(data:|https?:|[\w./-]+\.(jpe?g|png|webp)$)/i.test(id)?WP(id):`https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=75`;
 const PIMG={pearlIvory:"images/products/ivory-gold-pearl-candle.jpg",pearlPink:"images/products/blush-pink-pearl-candle.jpg",coffee:"images/products/iced-coffee-candle.jpg",strawberryLabel:"images/products/strawberry-layer-candle.jpg",lavenderGel:"images/products/lavender-flower-gel-candle.jpg",raspberry:"images/products/raspberry-candle.jpg",giftBoxPink:"images/products/pink-cream-floral-gift-box.jpg",peonyMauve:"images/products/mauve-peony-candle-bouquet.jpg",peonyPinkCream:"images/products/blush-cream-peony-bouquet.jpg",peonyLavender:"images/products/lavender-cream-peony-bouquet.jpg",peonyRed:"images/products/red-white-peony-bouquet.jpg",roseBouquet:"images/products/rose-candle-bouquet.jpg",cheesecake:"images/products/strawberry-cheesecake-candle.jpg",whipped:"images/products/strawberry-cream-candle.jpg",strawberryJelly:"images/products/strawberry-jelly-candle.jpg",gelDuo:"images/products/blue-cream-gel-candles.jpg",macaron:"images/products/macaron-candle-gift-box.jpg",tulipBowl:"images/products/pink-tulip-candle-bowl.jpg",icedStrawberry:"images/products/strawberry-iced-milk-candle.jpg",whippedSwirl:"images/products/strawberry-whipped-swirl-candle.jpg",icedLavender:"images/products/lavender-iced-milk-candle.jpg",mandarin:"images/products/mandarin-jelly-candle.jpg",goldLeaf:"images/products/gold-leaf-candle.jpg"};
 const COLLECTIONS=[["all","All Candles","Explore every candle","images/collections/all-candles.jpg"],["bouquets","Floral & Bouquets","Gifts that bloom","images/collections/floral-candles.jpg"],["artistic","Artistic Candles","Sculptural statement pieces",PIMG.pearlIvory],["dessert","Dessert-Inspired Candles","Sweet details","images/collections/dessert-candles.jpg"],["gifts","Gift Sets","Ready to give",PIMG.giftBoxPink]];
 /* ===== PRODUCT DATA (SAMPLE: replace names, prices, images, fragrance, stock) ===== */
@@ -463,7 +500,7 @@ const PRODUCTS=[ // names, prices and flags (best / isNew / was) are placeholder
 const REVIEWS=[{"title": "Beautiful Fragrance!", "text": "Absolutely loved the fragrance! It makes my room feel cozy, relaxing, and luxurious. Definitely a beautiful addition to my space.", "name": "Ayesha K.", "rating": 5}, {"title": "Perfect for My Bedroom", "text": "The scent is so soothing and creates such a peaceful atmosphere. I love lighting it in the evening after a long day.", "name": "Fatima R.", "rating": 5}, {"title": "Worth Every Penny", "text": "The candle looks elegant, smells wonderful, and adds a premium touch to my room. Really happy with the overall quality.", "name": "Zainab M.", "rating": 5}, {"title": "Creates Such a Cozy Vibe", "text": "I love how a simple candle can completely change the mood of a room. Nova Candle has such a lovely and calming feel.", "name": "Hira S.", "rating": 5}, {"title": "Looks So Elegant", "text": "The design is so simple and classy. It looks gorgeous on my vanity and fits perfectly with my room decor.", "name": "Maryam A.", "rating": 5}, {"title": "My Evening Essential", "text": "A lovely addition to my nighttime routine. I light it while reading or enjoying a cup of tea. Such a comforting atmosphere!", "name": "Sana F.", "rating": 5}, {"title": "Lovely First Impression", "text": "The candle has a beautiful appearance and gives my space a more polished look. I really like the attention to detail.", "name": "Eman T.", "rating": 5}, {"title": "A Lovely Home Addition", "text": "If you love candles and home decor, this is such a lovely concept. It adds warmth and a special touch to any corner.", "name": "Noor H.", "rating": 5}, {"title": "A Beautiful Gift Idea", "text": "The candle looks so elegant that it would make a wonderful gift for birthdays, celebrations, or someone special.", "name": "Iqra N.", "rating": 5}, {"title": "Simple but Luxurious", "text": "I love the minimal design. It gives that clean, luxurious look without being too flashy. Perfect for my aesthetic!", "name": "Laiba Q.", "rating": 5}, {"title": "Perfect for Relaxing", "text": "There is something special about candlelight in the evening. It makes my living space feel much more inviting and comfortable.", "name": "Amna W.", "rating": 5}, {"title": "Beautiful Presentation", "text": "The presentation is elegant and the candle looks lovely in person. It is the kind of little detail that makes a home feel special.", "name": "Mahnoor J.", "rating": 5}, {"title": "Spa-Like Atmosphere", "text": "I love using candles to create a peaceful atmosphere at home. The styling is beautiful and makes my self-care time feel extra special.", "name": "Alishba D.", "rating": 5}, {"title": "Fits My Aesthetic Perfectly", "text": "I am a fan of minimal home decor, and this candle fits right in. It is a lovely way to add warmth and elegance to my space.", "name": "Dua Z.", "rating": 5}, {"title": "A Touch of Luxury", "text": "Nova Candle is a beautiful example of how small details can make a difference. I love the elegant look and the cozy mood candles create.", "name": "Sarah A.", "rating": 5}];
 function initReviews(){
  const tk=$("#rtk"),vp=$("#rvp"),bar=$("#rbar"),dots=$("#rdots"),cnt=$("#rcnt"),car=$("#rcar"),N=REVIEWS.length,gap=24;let i=0,pv=3,paused=false,sx=0,drag=false;
- const stars=n=>h("span",{class:"st","aria-label":n+" out of 5"},Array.from({length:5},(_,k)=>h("i",{class:(k<n?"fa-solid":"fa-regular")+" fa-star"})));
+ const stars=n=>h("span",{class:"st",role:"img","aria-label":n+" out of 5"},Array.from({length:5},(_,k)=>h("i",{class:(k<n?"fa-solid":"fa-regular")+" fa-star"})));
  const avg=(REVIEWS.reduce((a,r)=>a+r.rating,0)/N).toFixed(1);
  $("#rsum").replaceChildren(stars(Math.round(avg)),h("strong",{},avg),h("span",{},"from "+N+" customer reviews"));
  REVIEWS.forEach((r,k)=>tk.append(h("article",{class:"rc",role:"group","aria-roledescription":"slide","aria-label":(k+1)+" of "+N},stars(r.rating),h("h3",{},r.title),h("blockquote",{},r.text),h("div",{class:"who"},h("span",{class:"av"},r.name[0].toUpperCase()),h("div",{},h("strong",{},r.name),h("small",{},"NOVA Candles customer"))))));
@@ -488,9 +525,12 @@ const money=n=>"Rs. "+Number(n).toLocaleString("en-PK");
 function h(tag,props={},...kids){const e=document.createElement(tag);for(const k in props){if(k==="class")e.className=props[k];else if(k.startsWith("on"))e.addEventListener(k.slice(2),props[k]);else e.setAttribute(k,props[k])}kids.flat().forEach(c=>e.append(c instanceof Node?c:document.createTextNode(c)));return e}
 const POOL=["images/products/lavender-flower-gel-candle.jpg","images/products/ivory-gold-pearl-candle.jpg","images/products/rose-candle-bouquet.jpg","images/products/strawberry-cheesecake-candle.jpg","images/products/strawberry-layer-candle.jpg","images/products/raspberry-candle.jpg","images/products/mauve-peony-candle-bouquet.jpg","images/products/pink-cream-floral-gift-box.jpg"];
 function pic(id,alt,w,hgt,lazy=true){const i=h("img",{alt,width:w,height:hgt});i.decoding="async";if(lazy)i.loading="lazy";let n=0;
- const next=()=>{if(n>POOL.length){i.onerror=null;i.removeAttribute("src");i.style.background="linear-gradient(135deg,#f6e4e1,#eadccd)";return}i.src=U(n===0?id:POOL[n-1],w);n++};i.onerror=next;next();return i}
+ const next=()=>{if(n>POOL.length){i.onerror=null;i.removeAttribute("srcset");i.removeAttribute("src");i.style.background="linear-gradient(135deg,#f6e4e1,#eadccd)";return}
+  const s=n===0?id:POOL[n-1],m=/^(images\/(?:products|collections)\/[\w-]+)\.(?:jpe?g|webp)$/i.exec(s);n++;
+  if(m){i.removeAttribute("srcset");if(w<=320){i.src=m[1]+"-480.webp"}else{i.srcset=m[1]+"-480.webp 480w, "+m[1]+".webp 800w";i.sizes=w>700?"(max-width:760px) 100vw, 480px":PAGE==="home"?"(max-width:600px) calc(100vw - 40px), (max-width:1100px) 33vw, 300px":"(max-width:600px) calc(50vw - 30px), (max-width:1100px) 33vw, 280px";i.src=m[1]+".webp"}}
+  else{i.removeAttribute("srcset");i.src=U(s,w)}};i.onerror=next;next();return i}
 function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("on"),2800)}
-const LOGO="images/logo.png";
+const LOGO="images/logo.webp";
 const PAGE=document.body.dataset.page||"home";
 const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
 
@@ -539,12 +579,12 @@ function filtered(){let l=PRODUCTS.filter(p=>(st.cat==="all"||(st.cat==="best"?p
 function card(p){const v={val:p.variants[0]||""};
  return h("article",{class:"pc"},h("div",{class:"pi",onclick:()=>quick(p)},pic(p.img,p.name,600,600),wlBtn(p),h("div",{class:"tag"},p.was?h("b",{class:"sale"},"Sale"):"",p.best?h("b",{},"Best Seller"):"",p.isNew?h("b",{},"New"):"")),
  h("div",{class:"pb"},h("h3",{},p.name),p.fragrance?h("small",{},p.fragrance):"",h("div",{class:"pr"},(p.sizes?"From ":"")+money(p.price),p.was?h("s",{},money(p.was)):""),p.variants.length?h("small",{},"Options: "+p.variants.join(", ")):"",
- h("div",{class:"pa"},h("button",{class:"btn o",onclick:()=>quick(p)},"Quick View"),h("button",{class:"btn",onclick:()=>{if(p.variants.length>1)quick(p);else addCart(p.id,v.val)}},"Add to Cart"))))}
+ h("div",{class:"pa"},h("button",{class:"btn o",onclick:()=>quick(p)},"View Details"),h("button",{class:"btn",onclick:()=>{if(p.variants.length>1)quick(p);else addCart(p.id,v.val)}},"Add to Cart"))))}
 function renderGrid(){const g=$("#grid"),l=filtered();g.replaceChildren();if(!l.length)g.append(h("div",{class:"empty"},h("p",{},st.q?"No candles match your search. Try clearing the filters.":"This collection is coming soon."),h("button",{class:"btn o",style:"margin-top:14px",onclick:()=>{st.all=true;st.cat="all";st.q="";renderGrid()}},"View all candles")));const dflt=st.cat==="all"&&!st.q&&!st.sort,lim=CONFIG.homeLimit,cut=dflt&&!st.all&&l.length>lim,show=cut?[...l].sort((a,b)=>b.best-a.best).slice(0,lim):l;show.forEach(p=>g.append(card(p)));
  const mo=$("#more");mo.replaceChildren();if(dflt&&l.length>lim)mo.append(h("p",{style:"color:var(--soft);font-size:.85rem;margin-bottom:14px"},cut?"Showing "+lim+" of "+l.length+" candles":"Showing all "+l.length+" candles"),(cut?h("a",{class:"btn",href:"allcandles.html"},"View All Products ("+l.length+")"):h("button",{class:"btn o",onclick:()=>{st.all=false;renderGrid()}},"Show Less")));
  const cc=COLLECTIONS.find(c=>c[0]===st.cat);$("#crumb").textContent=cc&&st.cat!=="all"?"Showing: "+cc[1]:"";$("#shopStatus").hidden=st.cat==="all"&&!st.q;
- if(window.gsap&&!reduce)gsap.from("#grid .pc",{opacity:0,y:20,stagger:.06,duration:.5,clearProps:"all"})}
-function quick(p){let v=p.variants[0]||"",q=1;const mb=$("#mb");mb.className="mb qv";
+ if(!reduce&&(renderGrid.n=(renderGrid.n||0)+1)>1)$$("#grid .pc").forEach((e,k)=>{e.style.animation="gin .5s "+Math.min(k,12)*.06+"s both"})}
+function quickModal(p){let v=p.variants[0]||"",q=1;const mb=$("#mb");mb.className="mb qv";
  const CATL={bouquets:"Floral & Bouquets",artistic:"Artistic",dessert:"Dessert-inspired",gifts:"Gift set",scented:"Scented"};
  const low=Math.min(...Object.values(CONFIG.delivery.charges.cod),...Object.values(CONFIG.delivery.charges.online));
  const baseP=priceOf(p,p.variants[0]);
@@ -568,21 +608,24 @@ function quick(p){let v=p.variants[0]||"",q=1;const mb=$("#mb");mb.className="mb
  );
  openPanel($("#mo"))}
 
+function quick(p){location.href="product.html?id="+p.id}
+
 /* ===== WHATSAPP ===== */
 function waURL(text){return"https://wa.me/"+CONFIG.whatsapp+"?text="+encodeURIComponent(text)}
 function openWA(text){if(!/^\d{8,15}$/.test(CONFIG.whatsapp)){toast("WhatsApp number not configured yet (see CONFIG.whatsapp).");return false}window.open(waURL(text),"_blank","noopener");return true}
-function placeOrder(){const f=$("#cf");let ok=true;
+async function placeOrder(){const f=$("#cf");let ok=true;
  const chk=(id,test)=>{const el=$("#"+id),good=test(el.value.trim());el.closest(".fd").classList.toggle("bad",!good);if(!good&&ok){ok=false;el.focus()}};
  chk("fn",v=>v.length>1);chk("ph",v=>/^(\+?92|0)?3\d{9}$/.test(v.replace(/[\s-]/g,""))||/^\+?\d{9,15}$/.test(v.replace(/[\s-]/g,"")));chk("ct",v=>!!v);if($("#ct").value==="Other")chk("ocity",v=>v.length>1);chk("ad",v=>v.length>8);chk("em",v=>!v||/^\S+@\S+\.\S+$/.test(v));
  if(!ok)return;if(!cart.length)return toast("Your bag is empty.");
  const g=id=>$("#"+id).value.trim()||"-",city=$("#ct").value==="Other"?$("#ocity").value.trim():$("#ct").value,t=totals($("#ct").value),pay=$("input[name=pay]:checked").value;
  const items=cart.map(i=>{const p=P(i.id);return`- Product: ${p.name}\n- Variant: ${i.variant||"-"}\n- Quantity: ${i.qty}\n- Price: Rs. ${unit(i)}`}).join("\n\n");
  const msg=`Hello NOVA Candles! I'd like to place an order.\n\nORDER DETAILS\n\n${items}\n\nSubtotal: Rs. ${t.sub}\nDelivery: Rs. ${t.del}\n${t.cod?`COD fee: Rs. ${t.cod}\n`:""}Total: Rs. ${t.total}\n\nCUSTOMER DETAILS\nName: ${g("fn")}\nWhatsApp: ${g("ph")}\nCity: ${city}\nAddress: ${g("ad")}\nLandmark: ${g("lm")}\nPayment Method: ${pay}\n\nGift Message: ${g("gm")}\nDelivery Instructions: ${g("di")}\nCustomization Requests: ${g("cr")}\n\nPlease confirm my order and delivery details. Thank you!`;
- if(openWA(msg))saveOrder({t:Date.now(),items:cart.map(i=>({id:i.id,variant:i.variant,qty:i.qty})),total:t.total,city,pay,name:g("fn")==="-"?"":g("fn")})}
+ const payload={items:cart.map(i=>({id:i.id,variant:i.variant,qty:i.qty})),pay,customer:{name:g("fn"),phone:g("ph"),city,address:g("ad"),landmark:g("lm"),email:g("em"),gift:g("gm"),instructions:g("di"),custom:g("cr")}};if(await sendOrder(msg,payload))saveOrder({t:Date.now(),items:cart.map(i=>({id:i.id,variant:i.variant,qty:i.qty})),total:t.total,city,pay,name:g("fn")==="-"?"":g("fn")})}
 
 /* ===== INIT ===== */
 function init(){
  $$("img[data-logo]").forEach(i=>i.src=LOGO);
+ $$("a[data-wa]").forEach(a=>{a.href="https://wa.me/"+CONFIG.whatsapp;a.target="_blank";a.rel="noopener"});
  $("#delCov").textContent=CONFIG.delivery.coverage;
  $("#fLoc").textContent=CONFIG.location;$("#fMail").textContent=CONFIG.email;$("#top").onclick=()=>scrollTo({top:0,behavior:reduce?"auto":"smooth"});
 
@@ -596,18 +639,21 @@ function init(){
  const cg=$("#colGrid");COLLECTIONS.forEach(c=>cg.append(h(c[0]==="all"?"a":"button",c[0]==="all"?{class:"col",href:"allcandles.html"}:{class:"col","data-filter":c[0]},pic(c[3],c[1]+" collection",600,750),h("div",{},h("h3",{},c[1]),h("span",{},c[2]+" | Shop Collection")))));
  const ct=$("#ct");ct.append(h("option",{value:""},"Select city"));CONFIG.delivery.supported.forEach(c=>ct.append(h("option",{value:c},c)));ct.append(h("option",{value:"Other"},"Other city in Pakistan"));
 
- initReviews();
+ const lazyRv=()=>{if(lazyRv.d)return;lazyRv.d=1;initReviews()};
+ if("IntersectionObserver" in window){const ro=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){ro.disconnect();lazyRv()}},{rootMargin:"1500px 0px"});ro.observe($("#reviews"))}else lazyRv();
+ const rvLoad=()=>lazyRv();addEventListener("hashchange",rvLoad,{once:true});
  const fq=$("#faq");FAQS.forEach((f,i)=>{const it=h("div",{class:"fi"}),b=h("button",{"aria-expanded":"false","aria-controls":"fa"+i,id:"fb"+i},h("span",{class:"fn"},String(i+1).padStart(2,"0")),f[0],h("span",{class:"fx"},h("i",{class:"fa-solid fa-plus"}))),a=h("div",{class:"a",id:"fa"+i,role:"region","aria-labelledby":"fb"+i},h("p",{},f[1]));
-  b.onclick=()=>{const o=b.getAttribute("aria-expanded")==="true";$$("#faq .fi").forEach(x=>{x.classList.remove("on");x.querySelector("button").setAttribute("aria-expanded","false");x.querySelector(".a").style.maxHeight=0});if(!o){it.classList.add("on");b.setAttribute("aria-expanded","true");a.style.maxHeight=a.scrollHeight+"px"}};it.append(b,a);fq.append(it)});fq.querySelector("button").click();
+  b.onclick=()=>{const o=b.getAttribute("aria-expanded")==="true";$$("#faq .fi").forEach(x=>{x.classList.remove("on");x.querySelector("button").setAttribute("aria-expanded","false");x.querySelector(".a").style.maxHeight=0});if(!o){it.classList.add("on");b.setAttribute("aria-expanded","true");a.style.maxHeight=a.scrollHeight+"px"}};it.append(b,a);fq.append(it)});{const f0=fq.firstElementChild;f0.classList.add("on");f0.querySelector("button").setAttribute("aria-expanded","true");f0.querySelector(".a").style.maxHeight="480px"}
  const showPay=()=>{const v=$("input[name=pay]:checked").value,bk=$("#bank");bk.hidden=v==="Cash on Delivery";if(bk.hidden)return;
   const d=v==="EasyPaisa"?[["Account title",CONFIG.easypaisa.title],["Account number",CONFIG.easypaisa.number]]:[["Bank",CONFIG.bank.name],["Account title",CONFIG.bank.title],["Account number",CONFIG.bank.number],["IBAN",CONFIG.bank.iban]];
   bk.replaceChildren(h("strong",{},v+" details"),...d.flatMap(x=>[h("br"),x[0]+": "+x[1]]),h("br"),(v==="EasyPaisa"?CONFIG.easypaisa:CONFIG.bank).note)};showPay();
  /* slideshow */
- const sl=$("#sl"),sd=CONFIG.slides.map((c,i)=>h("a",{class:"sd"+(i?"":" on"),href:"#shop","data-filter":c.filter,role:"group","aria-label":c.label+" ("+(i+1)+" of "+CONFIG.slides.length+")"},h("img",{src:c.src,alt:c.alt,width:1600,height:900,loading:i?"lazy":"eager"}))),
+ const sl=$("#sl"),first=sl.querySelector(".sd"),bn=p=>{const b=p.replace(/\.jpe?g$/i,"");return{src:b+"-800.webp",set:b+"-800.webp 800w, "+b+"-1200.webp 1200w, "+b+".webp 1600w"}},
+  sd=CONFIG.slides.map((c,i)=>{if(i===0&&first)return first;const b=bn(c.src);return h("a",{class:"sd"+(i?"":" on"),href:"#shop","data-filter":c.filter,"aria-label":c.label+" ("+(i+1)+" of "+CONFIG.slides.length+")"},h("img",{src:b.src,srcset:b.set,sizes:"100vw",alt:c.alt,width:1600,height:900,loading:i?"lazy":"eager",decoding:"async"}))}),
   dots=h("div",{class:"dots"});let cur=0,tm;
  const go=n=>{cur=(n+sd.length)%sd.length;sd.forEach((x,i)=>x.classList.toggle("on",i===cur));[...dots.children].forEach((d,i)=>d.classList.toggle("on",i===cur))};
  sd.forEach((_,i)=>dots.append(h("button",{"aria-label":"Go to slide "+(i+1),class:i?"":"on",onclick:()=>go(i)})));
- sl.append(...sd,h("button",{class:"sn p","aria-label":"Previous slide",onclick:()=>go(cur-1)},h("i",{class:"fa-solid fa-chevron-left"})),h("button",{class:"sn n","aria-label":"Next slide",onclick:()=>go(cur+1)},h("i",{class:"fa-solid fa-chevron-right"})),dots);
+ sl.append(...(first?sd.slice(1):sd),h("button",{class:"sn p","aria-label":"Previous slide",onclick:()=>go(cur-1)},h("i",{class:"fa-solid fa-chevron-left"})),h("button",{class:"sn n","aria-label":"Next slide",onclick:()=>go(cur+1)},h("i",{class:"fa-solid fa-chevron-right"})),dots);
  const play=()=>{if(!reduce){clearInterval(tm);tm=setInterval(()=>go(cur+1),3500)}};play();["mouseenter","focusin"].forEach(e=>sl.addEventListener(e,()=>clearInterval(tm)));["mouseleave","focusout"].forEach(e=>sl.addEventListener(e,play));
  renderGrid();renderCart();
  /* events (bound once, via delegation) */
@@ -631,13 +677,14 @@ function init(){
  ct.onchange=()=>{$("#oc").hidden=ct.value!=="Other";renderSummary()};$$("input[name=pay]").forEach(r=>r.onchange=()=>{showPay();renderSummary()});
  $("#placeBtn").onclick=placeOrder;$("#cf").addEventListener("submit",e=>e.preventDefault());
  document.addEventListener("keydown",e=>{if(e.key==="Escape")closeAll()});
- addEventListener("scroll",()=>{$("#hd").classList.toggle("s",scrollY>20);const m=document.documentElement.scrollHeight-innerHeight;$("#pgb").style.transform="scaleX("+(m>0?scrollY/m:0)+")"},{passive:true});
- /* animations */
- if(window.gsap&&window.ScrollTrigger&&!reduce){gsap.registerPlugin(ScrollTrigger);
-  gsap.from("#sl",{opacity:0,y:24,duration:.9,ease:"power2.out",clearProps:"all"});
-  gsap.utils.toArray(".ctr,.gf-top>div,.gf-feat li,.abi,.abt-c,.fcta,.fg>div,.split>*,.rcar,.rsum,.fi,.ig img,.ben span").forEach(e=>gsap.from(e,{opacity:0,y:36,duration:.9,ease:"power3.out",clearProps:"all",scrollTrigger:{trigger:e,start:"top 88%"}}));
-  gsap.utils.toArray(".split img").forEach(e=>gsap.fromTo(e,{yPercent:-3},{yPercent:3,ease:"none",scrollTrigger:{trigger:e,scrub:true}}));
-  gsap.utils.toArray(".col").forEach(c=>gsap.from(c,{opacity:0,y:30,duration:.7,scrollTrigger:{trigger:c,start:"top 90%"}}))}
+ let docMax=0;const calcMax=()=>{docMax=document.documentElement.scrollHeight-innerHeight};
+ addEventListener("scroll",()=>{$("#hd").classList.toggle("s",scrollY>20);$("#pgb").style.transform="scaleX("+(docMax>0?Math.min(1,scrollY/docMax):0)+")"},{passive:true});
+ if("ResizeObserver" in window)new ResizeObserver(calcMax).observe(document.documentElement);addEventListener("resize",calcMax);addEventListener("load",calcMax);
+ /* animations: IntersectionObserver + CSS (no external library) */
+ if(!reduce&&"IntersectionObserver" in window){
+  const io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;const t=en.target;io.unobserve(t);t.classList.add("rv-in");
+   const done=ev=>{if(ev.target!==t)return;t.removeEventListener("transitionend",done);t.classList.remove("rv-pre","rv-in")};t.addEventListener("transitionend",done)}),{rootMargin:"0px 0px -8% 0px"});
+  $$(".ctr,.gf-top>div,.gf-feat li,.abi,.abt-c,.fcta,.fg>div,.split>*,.ig img,.col").forEach(e=>{e.classList.add("rv-pre");io.observe(e)})}
 }
 
 /* ===== deep links (also used by bulkorder.html): #checkout, #policy-<key>, #filter-<collection>, #<section id> ===== */
@@ -688,7 +735,11 @@ function initSEO(){
   $$('script[type="application/ld+json"]').forEach(sc=>{try{sc.textContent=sc.textContent.split("https://www.example.com/").join(u)}catch(e){}})}
  if(CONFIG.catalogIsReal&&PAGE==="home"){const sc=document.createElement("script");sc.type="application/ld+json";
   sc.textContent=JSON.stringify({"@context":"https://schema.org","@type":"ItemList","itemListElement":PRODUCTS.map((p,k)=>({"@type":"ListItem",position:k+1,item:{"@type":"Product",name:p.name,description:p.desc,image:U(p.img,800),brand:{"@type":"Brand",name:"NOVA Candles"},offers:{"@type":"Offer",price:p.price,priceCurrency:"PKR",url:u||location.href.split("#")[0]}}}))});document.head.append(sc)}}
-init();initSEO();hashRoute();
+const LIVE=(async()=>{try{const c=new AbortController(),t=setTimeout(()=>c.abort(),2500),r=await fetch("/api/products",{signal:c.signal});clearTimeout(t);if(!r.ok)return;const d=await r.json();if(Array.isArray(d.products)){PRODUCTS.splice(0,PRODUCTS.length,...d.products);try{cart=JSON.parse(localStorage.getItem("nova_cart")||"[]").filter(i=>PRODUCTS.some(p=>p.id===i.id)&&i.qty>0)}catch(e){}}}catch(e){}})();
+async function sendOrder(msg,payload){const w=window.open("about:blank","_blank");let oid="";try{const r=await fetch("/api/orders",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});if(r.ok)oid=(await r.json()).id||""}catch(e){}
+ if(!/^\d{8,15}$/.test(CONFIG.whatsapp)){if(w)w.close();toast("WhatsApp number not configured yet (see CONFIG.whatsapp).");return false}
+ const u=waURL(oid?msg.replace("ORDER DETAILS","ORDER DETAILS (Order ID: "+oid+")"):msg);if(w)w.location.href=u;else location.href=u;return true}
+LIVE.then(()=>{init();initSEO();hashRoute();});
 </script>
 </body>
 </html>
