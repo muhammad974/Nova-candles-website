@@ -2,6 +2,7 @@
 // Needs: Upstash Redis (Vercel Marketplace) + env ADMIN_USERNAME, ADMIN_PASSWORD, ADMIN_SECRET
 const crypto=require('crypto');
 const seed=require('./_seed.json');
+const COUPONS={NOVA10:10}; // coupon code : percent off the candles subtotal
 const DELIVERY={cod:{Karachi:200,default:300},online:{Karachi:150,default:200},freeOver:null,codFee:0}; // keep same as CONFIG.delivery on the site
 const find=(...n)=>{const k=Object.keys(process.env).find(k=>n.some(x=>k===x||k.endsWith('_'+x)));return k?process.env[k]:undefined}; // works with any custom prefix
 const URL_=find('KV_REST_API_URL','UPSTASH_REDIS_REST_URL'),TOK=find('KV_REST_API_TOKEN','UPSTASH_REDIS_REST_TOKEN');
@@ -49,9 +50,9 @@ module.exports=async(req,res)=>{
    for(const i of(Array.isArray(body.items)?body.items.slice(0,40):[])){const p=cat.find(x=>x.id===i.id);if(!p)continue;const v=clean(i.variant,40),q=Math.max(1,Math.min(20,parseInt(i.qty)||1));items.push({id:p.id,name:p.name,variant:v,qty:q,price:price(p,v)})}
    if(!items.length||clean(c.name).length<2||clean(c.address).length<5||clean(c.phone,30).length<8)return send(400,{error:'Invalid order'});
    const pay=/bank|easypaisa|online/i.test(body.pay)?String(body.pay).slice(0,40):'Cash on Delivery',cod=/cash/i.test(pay),kar=/karachi/i.test(c.city||'');
-   const sub=items.reduce((s,i)=>s+i.price*i.qty,0);let del=(cod?DELIVERY.cod:DELIVERY.online)[kar?'Karachi':'default'];if(DELIVERY.freeOver!=null&&sub>=DELIVERY.freeOver)del=0;const fee=cod?DELIVERY.codFee:0;
+   const sub=items.reduce((s,i)=>s+i.price*i.qty,0);let del=(cod?DELIVERY.cod:DELIVERY.online)[kar?'Karachi':'default'];if(DELIVERY.freeOver!=null&&sub>=DELIVERY.freeOver)del=0;const fee=cod?DELIVERY.codFee:0,cp=String(body.coupon||'').trim().toUpperCase(),disc=COUPONS[cp]?Math.round(sub*COUPONS[cp]/100):0;
    const id='NV-'+String(await R('INCR','nova:seq')+1000);
-   const o={id,t:Date.now(),status:'New',payment:'Pending',pay,items,sub,del,fee,total:sub+del+fee,tracking:'',note:'',
+   const o={id,t:Date.now(),status:'New',payment:'Pending',pay,items,sub,del,fee,disc,coupon:disc?cp:'',total:sub-disc+del+fee,tracking:'',note:'',
     c:{name:clean(c.name,80),phone:clean(c.phone,30),email:clean(c.email,80),city:clean(c.city,60),address:clean(c.address,300),landmark:clean(c.landmark,120),gift:clean(c.gift,300),instructions:clean(c.instructions,300),custom:clean(c.custom,300)}};
    await R('HSET','nova:orders',id,JSON.stringify(o));return send(200,{id,total:o.total})}
   if(!authed())return send(401,{error:'Please log in'});

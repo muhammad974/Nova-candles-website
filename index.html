@@ -429,7 +429,7 @@ body.lock{overflow:hidden}
 <h3>Payment method</h3><div class="pm"><label><input type="radio" name="pay" value="Cash on Delivery" checked> Cash on Delivery</label><label><input type="radio" name="pay" value="EasyPaisa"> EasyPaisa</label><label><input type="radio" name="pay" value="Online Bank Transfer"> Online Bank Transfer</label></div>
 <p class="nudge" id="nudge" aria-live="polite"></p>
 <div class="bank" id="bank" hidden></div></form>
-<aside class="sum"><h3 style="margin-bottom:14px">Order summary</h3><div id="sumItems"></div><div id="sumTot"></div>
+<aside class="sum"><h3 style="margin-bottom:14px">Order summary</h3><div id="sumItems"></div><div class="fd" style="margin:0 0 14px"><label for="cp">Coupon code</label><div style="display:flex;gap:8px"><input id="cp" autocomplete="off" placeholder="Enter code" style="flex:1;min-width:0;text-transform:uppercase"><button type="button" class="btn o" id="cpa" style="padding:10px 18px">Apply</button></div><small id="cpm" role="status" style="display:block;margin-top:6px"></small></div><div id="sumTot"></div>
 <button class="btn" id="placeBtn" style="width:100%;margin-top:16px">Place Order</button>
 <p style="font-size:.75rem;color:var(--soft);margin-top:10px">Your order is sent to us instantly and we will contact you to confirm the details. No payment is taken on this site.</p></aside></div></div></div>
 
@@ -557,8 +557,10 @@ const unit=i=>priceOf(P(i.id),i.variant);
 function addCart(id,variant,qty=1){qty=Math.max(1,Math.min(20,parseInt(qty)||1));const f=cart.find(i=>i.id===id&&i.variant===variant);if(f)f.qty=Math.min(20,f.qty+qty);else cart.push({id,variant,qty});save();renderCart();openDrawer()}
 function delFee(city,pay){const c=CONFIG.delivery.charges[pay==="Cash on Delivery"?"cod":"online"];return city==="Karachi"?c.Karachi:c.default}
 function delText(){const c=CONFIG.delivery.charges,R=n=>"Rs. "+n;return"Delivery is "+R(c.cod.Karachi)+" in Karachi and "+R(c.cod.default)+" in the rest of Pakistan with Cash on Delivery. Pay online via EasyPaisa or bank transfer and delivery is "+R(c.online.Karachi)+" in Karachi and "+R(c.online.default)+" elsewhere."}
+const COUPONS={NOVA10:10};let coupon="";
+function applyCp(){const c=$("#cp").value.trim().toUpperCase(),m=$("#cpm");if(!c){coupon="";m.textContent=""}else if(COUPONS[c]){coupon=c;$("#cp").value=c;m.textContent="Coupon "+c+" applied: "+COUPONS[c]+"% off your candles.";m.style.color="#2e7d52"}else{coupon="";m.textContent="This coupon code is not valid.";m.style.color="#b3261e"}renderSummary()}
 function totals(city,pay){pay=pay||$("input[name=pay]:checked")?.value||"Cash on Delivery";const sub=cart.reduce((s,i)=>s+unit(i)*i.qty,0),d=CONFIG.delivery;let del=0;if(cart.length&&city){del=delFee(city,pay);if(d.freeOver!=null&&sub>=d.freeOver)del=0}
- const cod=(pay==="Cash on Delivery"&&$("#checkout.on"))?d.codFee:0;return{sub,del,cod,total:sub+del+cod,needCity:!city,pay}}
+ const cod=(pay==="Cash on Delivery"&&$("#checkout.on"))?d.codFee:0;const disc=coupon?Math.round(sub*COUPONS[coupon]/100):0;return{sub,del,cod,disc,total:sub-disc+del+cod,needCity:!city,pay}}
 function renderCart(){const n=cart.reduce((x,i)=>x+i.qty,0);$("#bdg").textContent=n;$("#dn").textContent=n?n+(n>1?" items":" item"):"";const dl=$("#dl");dl.replaceChildren();
  if(!cart.length)dl.append(h("div",{class:"em"},h("i",{class:"fa-solid fa-bag-shopping"}),h("h3",{},"Your bag is empty"),h("p",{},"Find something beautiful for your space or someone special."),h("a",{class:"btn",href:"allcandles.html"},"Explore Candles")));
  cart.forEach(i=>{const p=P(i.id),set=q=>{i.qty=Math.min(20,q);if(i.qty<1)cart=cart.filter(x=>x!==i);save();renderCart()};
@@ -576,7 +578,7 @@ function renderSummary(){const si=$("#sumItems");if(!si)return;si.replaceChildre
  const city=$("#ct").value,t=totals(city),st=$("#sumTot"),pay=t.pay;
  const lbl=city?"Delivery ("+(city==="Other"?"other city":city)+" · "+(pay==="Cash on Delivery"?"COD":"online payment")+")":"Delivery";
  const row=(x,y,c)=>h("div",{class:"row"+(c?" "+c:"")},h("span",{},x),h("strong",{},y));
- st.replaceChildren(row("Subtotal",money(t.sub)),row(lbl,city?(t.del?money(t.del):"Free"):"Select your city"));if(t.cod)st.append(row("COD fee",money(t.cod)));st.append(row(city?"Total":"Total (before delivery)",money(t.total),"t"));
+ st.replaceChildren(row("Subtotal",money(t.sub)),...(t.disc?[row("Discount ("+coupon+")","- "+money(t.disc))]:[]),row(lbl,city?(t.del?money(t.del):"Free"):"Select your city"));if(t.cod)st.append(row("COD fee",money(t.cod)));st.append(row(city?"Total":"Total (before delivery)",money(t.total),"t"));
  const nd=$("#nudge"),sv=city?delFee(city,"Cash on Delivery")-delFee(city,"Online Bank Transfer"):0;nd.textContent=(city&&cart.length&&sv>0)?(pay==="Cash on Delivery"?"Pay online (EasyPaisa or bank transfer) and save "+money(sv)+" on delivery.":"Online payment selected: you save "+money(sv)+" on delivery."):""}
 
 /* ===== PANELS ===== */
@@ -608,16 +610,17 @@ async function placeOrder(){const f=$("#cf");let ok=true;
  chk("fn",v=>v.length>1);chk("ph",v=>/^(\+?92|0)?3\d{9}$/.test(v.replace(/[\s-]/g,""))||/^\+?\d{9,15}$/.test(v.replace(/[\s-]/g,"")));chk("ct",v=>!!v);if($("#ct").value==="Other")chk("ocity",v=>v.length>1);chk("ad",v=>v.length>8);chk("em",v=>!v||/^\S+@\S+\.\S+$/.test(v));
  if(!ok)return;if(!cart.length)return toast("Your bag is empty.");
  const btn=$("#placeBtn");if(btn.disabled)return;
+ if($("#cp").value.trim()&&!coupon){applyCp();if(!coupon)return toast("Please check your coupon code, or clear it.")}
  const v=id=>$("#"+id).value.trim(),city=$("#ct").value==="Other"?v("ocity"):$("#ct").value,t=totals($("#ct").value),pay=$("input[name=pay]:checked").value;
  const lines=cart.map(i=>({id:i.id,name:P(i.id).name,variant:i.variant||"",qty:i.qty,price:unit(i)}));
- const payload={items:cart.map(i=>({id:i.id,variant:i.variant,qty:i.qty})),pay,customer:{name:v("fn"),phone:v("ph"),city,address:v("ad"),landmark:v("lm"),email:v("em"),gift:v("gm"),instructions:v("di"),custom:v("cr")}};
+ const payload={items:cart.map(i=>({id:i.id,variant:i.variant,qty:i.qty})),pay,coupon,customer:{name:v("fn"),phone:v("ph"),city,address:v("ad"),landmark:v("lm"),email:v("em"),gift:v("gm"),instructions:v("di"),custom:v("cr")}};
  const label=btn.textContent;btn.disabled=true;btn.textContent="Placing your order...";
  try{
   const r=await fetch("/api/orders",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
   const j=await r.json().catch(()=>({}));
   if(!r.ok||!j.id){toast(j.error==="Too many orders"?"Too many orders from this connection. Please try again later.":"We could not place your order. Please check your details and try again.");return}
-  const o={id:j.id,t:Date.now(),name:v("fn"),phone:v("ph"),city,address:v("ad"),pay,lines,sub:t.sub,del:t.del,cod:t.cod,total:j.total!=null?j.total:t.total,items:cart.map(i=>({id:i.id,variant:i.variant,qty:i.qty}))};
-  cart.length=0;save();renderCart();
+  const o={id:j.id,t:Date.now(),name:v("fn"),phone:v("ph"),city,address:v("ad"),pay,lines,sub:t.sub,del:t.del,cod:t.cod,disc:t.disc,coupon,total:j.total!=null?j.total:t.total,items:cart.map(i=>({id:i.id,variant:i.variant,qty:i.qty}))};
+  cart.length=0;coupon="";$("#cp").value="";$("#cpm").textContent="";save();renderCart();
   saveOrder({id:o.id,t:o.t,items:o.items,total:o.total,city,pay,name:o.name});
   try{sessionStorage.setItem("nova_last",JSON.stringify(o))}catch(e){}
   renderThanks(o);showView("thanks");try{history.replaceState(null,"","#thanks")}catch(e){}
@@ -630,7 +633,7 @@ function renderThanks(o){const b=$("#thanksBody");b.replaceChildren();const firs
  b.append(h("div",{class:"ty-ic","aria-hidden":"true"},h("i",{class:"fa-solid fa-circle-check"})),hd,h("p",{class:"ty-lead"},"Your order has been placed successfully."),
   h("div",{class:"ty-no"},h("small",{},"Order number"),h("strong",{},o.id)),
   h("div",{class:"ty-box"},h("h3",{},"Order summary"),...o.lines.map(l=>h("div",{class:"ty-it"},h("span",{},l.name+(l.variant?" ("+l.variant+")":"")+" × "+l.qty),h("span",{},money(l.price*l.qty)))),
-   row("Subtotal",money(o.sub)),row("Delivery",o.del?money(o.del):"Free"),...(o.cod?[row("COD fee",money(o.cod))]:[]),row("Total",money(o.total),"t")),
+   row("Subtotal",money(o.sub)),...(o.disc?[row("Discount ("+o.coupon+")","- "+money(o.disc))]:[]),row("Delivery",o.del?money(o.del):"Free"),...(o.cod?[row("COD fee",money(o.cod))]:[]),row("Total",money(o.total),"t")),
   h("div",{class:"ty-box"},h("h3",{},"Delivery & payment"),row("Name",o.name),row("Mobile",o.phone),row("City",o.city),row("Address",o.address),row("Payment",o.pay)),
   ...(bank?[h("div",{class:"ty-box"},h("h3",{},o.pay+" details"),...bank.map(x=>row(x[0],x[1])),h("p",{style:"font-size:.85rem;color:var(--soft);margin-top:10px"},(o.pay==="EasyPaisa"?CONFIG.easypaisa:CONFIG.bank).note+" Please mention order number "+o.id+"."))]:[]),
   h("div",{class:"ty-box"},h("h3",{},"What happens next"),h("ol",{},h("li",{},"We review your order and contact you on "+o.phone+" to confirm the details."),...(bank?[h("li",{},"Send the payment and share the transaction screenshot with us.")]:[]),h("li",{},"We carefully pack your candles and dispatch them to "+o.city+"."))),
@@ -690,7 +693,7 @@ function init(){
  initSearch();
  $("#clrChip").onclick=()=>{st.all=false;st.cat="all";st.q="";st.sort="";renderGrid()};
  ct.onchange=()=>{$("#oc").hidden=ct.value!=="Other";renderSummary()};$$("input[name=pay]").forEach(r=>r.onchange=()=>{showPay();renderSummary()});
- $("#placeBtn").onclick=placeOrder;$("#cf").addEventListener("submit",e=>e.preventDefault());
+ $("#placeBtn").onclick=placeOrder;$("#cpa").onclick=applyCp;$("#cp").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();applyCp()}});$("#cf").addEventListener("submit",e=>e.preventDefault());
  document.addEventListener("keydown",e=>{if(e.key==="Escape")closeAll()});
  let docMax=0;const calcMax=()=>{docMax=document.documentElement.scrollHeight-innerHeight};
  addEventListener("scroll",()=>{$("#hd").classList.toggle("s",scrollY>20);$("#pgb").style.transform="scaleX("+(docMax>0?Math.min(1,scrollY/docMax):0)+")"},{passive:true});
