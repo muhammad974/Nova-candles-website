@@ -17,7 +17,8 @@ table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{text-align:left;
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}.pc{background:#fff;border:1px solid var(--sand);border-radius:var(--r);overflow:hidden}.pc img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;background:var(--sand)}.pc div{padding:10px 12px}.pc.h{opacity:.55}
 .tg{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 20px;border-radius:30px;display:none;z-index:50}
 @media(max-width:600px){.g2{grid-template-columns:1fr}}
-</style></head><body>
+</style><link rel="icon" href="images/favicon.svg" type="image/svg+xml"><link rel="icon" href="images/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="images/apple-touch-icon.png"><meta name="theme-color" content="#2b1423">
+</head><body>
 <div id="login"><h1>NOVA Admin</h1><p style="color:var(--soft);margin:0 0 14px">Sign in to manage orders and products.</p><label>Username</label><input id="u" autocomplete="username"><label>Password</label><input id="p" type="password" autocomplete="current-password"><div id="err"></div><button class="btn" id="go" style="width:100%">Sign in</button></div>
 <div id="app"><header><b>NOVA Admin</b><nav id="nav"></nav><a href="index.html" target="_blank">View site</a><button class="btn o s" id="out">Log out</button></header><main id="v"></main></div>
 <div class="ov" id="ov"><div class="pn" id="pn"></div></div><div class="tg" id="tg"></div>
