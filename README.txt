@@ -81,3 +81,8 @@ Dashboard > Account > Security mein sirf apni website ka domain allow karein (sp
   (products/, collections/, banners/), phir chalayein:  python3 optimize-images.py   (pip install pillow)
   Yeh images/ mein WebP versions bana dega. _source-images/ folder hosting par upload NAHI karna.
 - CONFIG mein photo ka naam ab bhi .jpg likha ja sakta hai; website khud .webp use karti hai.
+
+- Domain: apna asli domain lagane ke liye chalayein:  python3 set-domain.py https://www.aapkadomain.com
+
+- Order flow: checkout ab seedha order place karta hai (/api/orders) aur Thank You screen par order number (NV-xxxx) dikhata hai; order admin panel mein aata hai.
+- Har product card/title/"View Details" ab us product ke apne page (product.html?id=...) par le jata hai.
