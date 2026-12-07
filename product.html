@@ -420,7 +420,7 @@ a.cn-card:hover{transform:translateY(-8px);box-shadow:0 26px 50px rgba(120,80,70
 .ty-act{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:22px}
 </style>
 <link rel="stylesheet" href="nova-theme.css">
-<style id="mobile-fix">
+<style id="mobile-fix">.pd-gal{position:sticky;top:calc(var(--hh,80px) + 16px)}.pd-gal .pd-img{position:relative;top:0}.pd-img iframe,.pd-img video{width:100%;height:100%;border:0;background:#000;object-fit:contain}.pd-vl{position:absolute;inset:0;display:grid;place-items:center;background:var(--blush);color:var(--ink)}.pd-th{display:flex;gap:10px;margin-top:12px;overflow-x:auto;padding-bottom:4px}.pd-t{flex:0 0 72px;height:90px;border-radius:12px;overflow:hidden;border:2px solid transparent;padding:0;background:var(--blush);cursor:pointer;transition:transform .2s}.pd-t:hover{transform:translateY(-2px)}.pd-t.on{border-color:var(--ink)}.pd-t img{width:100%;height:100%;object-fit:cover;display:block}.pd-play{display:grid;place-items:center;height:100%;background:#2b1a10;color:#fff}.pd-nx,.pd-pv{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.88);cursor:pointer;font-size:1.4rem;line-height:1;z-index:2}.pd-pv{left:10px}.pd-nx{right:10px}.pd-img img{animation:gfd .45s both}@keyframes gfd{from{opacity:0;transform:scale(1.03)}}@media(max-width:860px){.pd-gal{position:relative;top:0}}
 @media(max-width:900px){.fg>div>a,.fg>div>button{display:flex;align-items:center;gap:8px;min-height:40px;margin:0;padding:6px 0}.bc a{display:inline-block;padding:10px 2px}.mbs{display:inline-block;padding:10px 4px}.fg a:not([aria-label]){display:flex;align-items:center;gap:8px;min-height:40px}.cn-go{display:inline-flex;align-items:center;min-height:40px}}
 @media(max-width:560px){.fg{grid-template-columns:1fr 1fr;gap:26px 18px}.fg>div{min-width:0}.fg>div:first-child,.fg>div:last-child{grid-column:1/-1}.fg a,.fg button,.fg span,.fg p{overflow-wrap:anywhere}.an{width:40px;height:40px}.pd-ask{min-height:44px}footer#ft{padding-bottom:92px}#sumTot .row.t{gap:10px}#sumTot .row.t strong{white-space:nowrap}}
 </style>
@@ -648,8 +648,8 @@ function init(){
  $("#mo").addEventListener("click",e=>{if(e.target.id==="mo")closeAll()});
  initSearch();
  document.addEventListener("keydown",e=>{if(e.key==="Escape")closeAll()});
- let docMax=0;const calcMax=()=>{docMax=document.documentElement.scrollHeight-innerHeight};
- addEventListener("scroll",()=>{$("#hd").classList.toggle("s",scrollY>20);$("#pgb").style.transform="scaleX("+(docMax>0?Math.min(1,scrollY/docMax):0)+")"},{passive:true});
+ let docMax=-1;const calcMax=()=>{docMax=-1};
+ addEventListener("scroll",()=>{if(docMax<0)docMax=document.documentElement.scrollHeight-innerHeight;$("#hd").classList.toggle("s",scrollY>20);$("#pgb").style.transform="scaleX("+(docMax>0?Math.min(1,scrollY/docMax):0)+")"},{passive:true});
  if("ResizeObserver" in window)new ResizeObserver(calcMax).observe(document.documentElement);addEventListener("resize",calcMax);addEventListener("load",calcMax);
 }
 
@@ -737,7 +737,7 @@ function initProduct(){
  const szs=h("div",{class:"pd-sz",role:"radiogroup","aria-label":"Choose size"},p.variants.map(x=>{const b=h("button",{type:"button",role:"radio","aria-checked":String(x===v),class:"pd-s"+(x===v?" on":""),onclick:()=>{v=x;[...szs.children].forEach(c=>{c.classList.toggle("on",c===b);c.setAttribute("aria-checked",String(c===b))});upd()}},h("b",{},x),h("small",{},money(priceOf(p,x))));return b}));
  const spec=[p.fragrance&&"Fragrance: "+p.fragrance,p.wax&&"Wax: "+p.wax].filter(Boolean).join(" | ");
  root.append(h("div",{class:"pd"},
-  h("div",{class:"pd-img"},pic(p.img,p.name,800,1000,false),h("span",{class:"pd-tag"},CATL[p.cat]||"Candle"),wlBtn(p)),
+  gallery(p,h("span",{class:"pd-tag"},CATL[p.cat]||"Candle")),
   h("div",{class:"pd-info"},h("span",{class:"lab"},"NOVA CANDLES"),h("h1",{},p.name),
    h("div",{class:"pd-price"},priceEl,p.was?h("s",{},money(p.was)):"",p.variants.length?h("small",{},"price varies by size"):""),
    h("p",{class:"pd-d"},p.desc),spec?h("p",{class:"pd-d"},h("small",{},spec)):"",p.stock?h("p",{},h("small",{},p.stock)):"",
@@ -751,6 +751,12 @@ function initProduct(){
  rel.forEach(x=>g.append(card(x)));$("#pdMore").hidden=!rel.length;
  if(CONFIG.catalogIsReal){const sc=document.createElement("script");sc.type="application/ld+json";sc.textContent=JSON.stringify({"@context":"https://schema.org","@type":"Product",name:p.name,description:p.desc,image:U(p.img,800),brand:{"@type":"Brand",name:"NOVA Candles"},offers:{"@type":"Offer",price:p.price,priceCurrency:"PKR",availability:"https://schema.org/InStock",url:location.href.split("#")[0]}});document.head.append(sc)}
 }
+function vidEl(u){const m=/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|shorts\/|embed\/))([\w-]{11})/.exec(u);if(m)return h("iframe",{src:"https://www.youtube-nocookie.com/embed/"+m[1]+"?rel=0",title:"Product video",allow:"encrypted-media; picture-in-picture",allowfullscreen:"",loading:"lazy"});if(/\.(mp4|webm|mov)(\?|$)/i.test(u))return h("video",{src:u,controls:"",playsinline:"",preload:"metadata"});return h("a",{href:u,target:"_blank",rel:"noopener",class:"pd-vl"},"Watch the video")}
+function gallery(p,tag){const im=p.images&&p.images.length?p.images:[p.img],its=[...im.map(u=>({t:"i",u})),...(p.videos||[]).map(u=>({t:"v",u}))],stage=h("div",{class:"pd-img"}),wl=wlBtn(p),th=h("div",{class:"pd-th"});let k=0,x0=0;
+ const go=n=>{k=(n+its.length)%its.length;const it=its[k];stage.replaceChildren(it.t==="i"?pic(it.u,p.name+" photo "+(k+1),800,1000,false):vidEl(it.u),tag,wl);if(its.length>1)stage.append(h("button",{type:"button",class:"pd-pv","aria-label":"Previous",onclick:()=>go(k-1)},"\u2039"),h("button",{type:"button",class:"pd-nx","aria-label":"Next",onclick:()=>go(k+1)},"\u203a"));[...th.children].forEach((b,i)=>b.classList.toggle("on",i===k))};
+ its.forEach((it,i)=>th.append(h("button",{type:"button",class:"pd-t","aria-label":(it.t==="i"?"Photo ":"Video ")+(i+1),onclick:()=>go(i)},it.t==="i"?pic(it.u,"",90,112):h("span",{class:"pd-play"},"\u25b6"))));
+ stage.addEventListener("touchstart",e=>x0=e.touches[0].clientX,{passive:true});stage.addEventListener("touchend",e=>{const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50&&its.length>1)go(k+(d<0?1:-1))});go(0);
+ return h("div",{class:"pd-gal"},stage,its.length>1?th:"")}
 const LIVE=(async()=>{try{const c=new AbortController(),t=setTimeout(()=>c.abort(),2500),r=await fetch("/api/products",{signal:c.signal});clearTimeout(t);if(!r.ok)return;const d=await r.json();if(Array.isArray(d.products)){PRODUCTS.splice(0,PRODUCTS.length,...d.products);try{cart=JSON.parse(localStorage.getItem("nova_cart")||"[]").filter(i=>PRODUCTS.some(p=>p.id===i.id)&&i.qty>0)}catch(e){}}}catch(e){}})();
 async function sendOrder(msg,payload){const w=window.open("about:blank","_blank");let oid="";try{const r=await fetch("/api/orders",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});if(r.ok)oid=(await r.json()).id||""}catch(e){}
  if(!/^\d{8,15}$/.test(CONFIG.whatsapp)){if(w)w.close();toast("WhatsApp number not configured yet (see CONFIG.whatsapp).");return false}

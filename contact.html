@@ -605,8 +605,8 @@ function init(){
  $("#mo").addEventListener("click",e=>{if(e.target.id==="mo")closeAll()});
  initSearch();
  document.addEventListener("keydown",e=>{if(e.key==="Escape")closeAll()});
- let docMax=0;const calcMax=()=>{docMax=document.documentElement.scrollHeight-innerHeight};
- addEventListener("scroll",()=>{$("#hd").classList.toggle("s",scrollY>20);$("#pgb").style.transform="scaleX("+(docMax>0?Math.min(1,scrollY/docMax):0)+")"},{passive:true});
+ let docMax=-1;const calcMax=()=>{docMax=-1};
+ addEventListener("scroll",()=>{if(docMax<0)docMax=document.documentElement.scrollHeight-innerHeight;$("#hd").classList.toggle("s",scrollY>20);$("#pgb").style.transform="scaleX("+(docMax>0?Math.min(1,scrollY/docMax):0)+")"},{passive:true});
  if("ResizeObserver" in window)new ResizeObserver(calcMax).observe(document.documentElement);addEventListener("resize",calcMax);addEventListener("load",calcMax);
 }
 
