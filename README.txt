@@ -32,7 +32,7 @@ browser mein save hota hai, server par kuch nahi jata.
 APNI CHEEZEIN KAHAN BADLEIN
 ---------------------------
 Har HTML file ke neeche <script> ke shuru mein "CONFIG" hai. Wahan:
-  whatsapp          WhatsApp number (abhi 923319222730)
+  whatsapp          WhatsApp number (abhi 923328884601)
   email             Asli email (abhi placeholder)
   delivery.charges  Delivery ke charges (Karachi / baaqi Pakistan, COD / online)
   bank, easypaisa   Bank aur EasyPaisa ki details (abhi placeholder)
