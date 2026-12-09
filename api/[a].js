@@ -62,6 +62,14 @@ module.exports=async(req,res)=>{
   if(a==='image'&&m==='GET'){
    const d=await R('GET','nova:img:'+String(req.query.id||'').replace(/\.\w+$/,'').replace(/[^\w-]/g,''));if(!d)return send(404,{error:'not found'});
    res.setHeader('Content-Type',d.slice(5,d.indexOf(';')));res.setHeader('Cache-Control','public, max-age=31536000, immutable');return res.end(Buffer.from(d.split(',')[1],'base64'))}
+  if(a==='video'&&m==='GET'){ // chunked video stream (supports Range so phones can seek/play)
+   const id=String(req.query.id||'').replace(/\.\w+$/,'').replace(/[^\w-]/g,''),mt=await R('GET','nova:vid:'+id+':m');if(!mt)return send(404,{error:'not found'});
+   const M=JSON.parse(mt),ch=await R('MGET',...Array.from({length:M.total},(_,i)=>'nova:vid:'+id+':'+i));if(!ch||ch.some(x=>!x))return send(404,{error:'incomplete'});
+   const buf=Buffer.concat(ch.map(x=>Buffer.from(x,'base64'))),n=buf.length,rg=/bytes=(\d*)-(\d*)/.exec(req.headers.range||'');
+   res.setHeader('Content-Type',M.type);res.setHeader('Accept-Ranges','bytes');res.setHeader('Cache-Control','public, max-age=31536000, immutable');
+   if(rg){let s=rg[1]===''?Math.max(0,n-(+rg[2]||0)):+rg[1],e=rg[1]===''||rg[2]===''?n-1:Math.min(+rg[2],n-1);if(s>e||s>=n){res.status(416).setHeader('Content-Range','bytes */'+n);return res.end()}
+    res.status(206).setHeader('Content-Range','bytes '+s+'-'+e+'/'+n);res.setHeader('Content-Length',e-s+1);return res.end(buf.subarray(s,e+1))}
+   res.setHeader('Content-Length',n);return res.end(buf)}
   if(a==='orders'&&m==='POST'){ // public: customer places order
    const k='nova:ro:'+ip(req),n=await R('INCR',k);if(n===1)await R('EXPIRE',k,3600);if(n>25)return send(429,{error:'Too many orders'});
    const c=body.customer||{},cat=await catalog(),items=[];
@@ -86,10 +94,14 @@ module.exports=async(req,res)=>{
   if(a==='orders'&&m==='DELETE'){await R('HDEL','nova:orders',String(req.query.id||''));return send(200,{ok:true})}
   if(a==='products'&&m==='PUT'){const l=(Array.isArray(body.products)?body.products:[]).slice(0,500).map(p=>({id:+p.id,name:clean(p.name,120),cat:clean(p.cat,20),price:+p.price||0,was:p.was?+p.was:null,best:!!p.best,isNew:!!p.isNew,hidden:!!p.hidden,
     variants:Array.isArray(p.variants)?p.variants.map(x=>clean(x,30)).filter(Boolean):[],sizes:p.sizes&&typeof p.sizes==='object'?Object.fromEntries(Object.entries(p.sizes).map(([k,v])=>[clean(k,30),+v||0])):null,
-    img:clean(p.img,300),images:Array.isArray(p.images)?p.images.map(x=>clean(x,300)).filter(x=>/^(\/media\/|images\/|https?:)/.test(x)).slice(0,8):[],videos:Array.isArray(p.videos)?p.videos.map(x=>clean(x,300)).filter(x=>/^https?:\/\//.test(x)).slice(0,3):[],fragrance:clean(p.fragrance,80),size:clean(p.size,60),wax:clean(p.wax,60),stock:clean(p.stock,80),desc:clean(p.desc,800)})).filter(p=>p.id&&p.name);
+    img:clean(p.img,300),images:Array.isArray(p.images)?p.images.map(x=>clean(x,300)).filter(x=>/^(\/media\/|images\/|https?:)/.test(x)).slice(0,8):[],videos:Array.isArray(p.videos)?p.videos.map(x=>clean(x,300)).filter(x=>/^(\/video\/[\w.-]+|videos\/[\w.-]+|https?:\/\/.+)$/.test(x)).slice(0,3):[],fragrance:clean(p.fragrance,80),size:clean(p.size,60),wax:clean(p.wax,60),stock:clean(p.stock,80),desc:clean(p.desc,800)})).filter(p=>p.id&&p.name);
    await R('SET','nova:products',JSON.stringify(l));return send(200,{products:l})}
   if(a==='image'&&m==='POST'){const d=String(body.data||'');if(!/^data:image\/(webp|jpeg|png);base64,/.test(d)||d.length>900000)return send(400,{error:'Image too large or invalid'});
    const id=crypto.randomBytes(6).toString('hex');await R('SET','nova:img:'+id,d);return send(200,{url:'/media/'+id+'.'+d.slice(11,d.indexOf(';')).replace('jpeg','jpg')})}
+  if(a==='video'&&m==='POST'){const id=String(body.id||''),n=+body.n,t=+body.total,d=String(body.data||'');
+   if(!/^[a-f0-9]{12}$/.test(id)||!(t>=1&&t<=10)||!(n>=0&&n<t)||!/^[A-Za-z0-9+/=]+$/.test(d)||d.length>520000)return send(400,{error:'Invalid video chunk'});
+   const type=body.type==='video/webm'?'video/webm':'video/mp4';await R('SET','nova:vid:'+id+':'+n,d);await R('SET','nova:vid:'+id+':m',JSON.stringify({total:t,type}));
+   return send(200,{url:'/video/'+id+'.'+(type==='video/webm'?'webm':'mp4')})}
   send(404,{error:'Not found'})
  }catch(e){send(500,{error:String(e.message||e)})}
 };
