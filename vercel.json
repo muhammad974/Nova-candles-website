@@ -3,6 +3,10 @@
   {
    "source": "/media/:id",
    "destination": "/api/image?id=:id"
+  },
+  {
+   "source": "/video/:id",
+   "destination": "/api/video?id=:id"
   }
  ],
  "headers": [

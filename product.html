@@ -424,6 +424,27 @@ a.cn-card:hover{transform:translateY(-8px);box-shadow:0 26px 50px rgba(120,80,70
 @media(max-width:900px){.fg>div>a,.fg>div>button{display:flex;align-items:center;gap:8px;min-height:40px;margin:0;padding:6px 0}.bc a{display:inline-block;padding:10px 2px}.mbs{display:inline-block;padding:10px 4px}.fg a:not([aria-label]){display:flex;align-items:center;gap:8px;min-height:40px}.cn-go{display:inline-flex;align-items:center;min-height:40px}}
 @media(max-width:560px){.fg{grid-template-columns:1fr 1fr;gap:26px 18px}.fg>div{min-width:0}.fg>div:first-child,.fg>div:last-child{grid-column:1/-1}.fg a,.fg button,.fg span,.fg p{overflow-wrap:anywhere}.an{width:40px;height:40px}.pd-ask{min-height:44px}footer#ft{padding-bottom:92px}#sumTot .row.t{gap:10px}#sumTot .row.t strong{white-space:nowrap}}
 </style>
+<style id="pd-pro">
+.pd-gal{display:flex;gap:14px;align-items:flex-start}
+.pd-gal .pd-th{order:-1;flex:0 0 78px;flex-direction:column;margin:0;max-height:min(640px,78vh);overflow-y:auto;overflow-x:hidden;padding:2px;scrollbar-width:none}
+.pd-gal .pd-th::-webkit-scrollbar{display:none}
+.pd-gal .pd-t{flex:0 0 auto;width:74px;height:92px;border-radius:14px;border:2px solid #eadccd;opacity:.75;transition:all .25s;background:#fff}
+.pd-gal .pd-t:hover{opacity:1;transform:none;border-color:var(--ink)}
+.pd-gal .pd-t.on{opacity:1;border-color:var(--ink);box-shadow:0 6px 16px rgba(60,30,20,.18)}
+.pd-gal .pd-img{flex:1;min-width:0;border-radius:22px;box-shadow:0 18px 44px rgba(90,50,40,.14);background:linear-gradient(160deg,#fdf1ee,#f3e4dc);cursor:zoom-in}
+.pd-gal .pd-img>img{transition:transform .5s ease}
+.pd-gal .pd-img:hover>img{transform:scale(1.06)}
+.pd-gal .pd-nx,.pd-gal .pd-pv{width:46px;height:46px;background:#fff;box-shadow:0 6px 18px rgba(0,0,0,.18);font-size:1.7rem;transition:transform .2s,background .2s;padding-bottom:3px}
+.pd-gal .pd-nx:hover,.pd-gal .pd-pv:hover{background:var(--ink);color:#fff;transform:translateY(-50%) scale(1.08)}
+.pd-save{position:absolute;left:14px;top:54px;background:var(--ink);color:#fff;font-size:.74rem;font-weight:600;letter-spacing:.04em;padding:7px 14px;border-radius:30px;z-index:2}
+.pd-cnt{position:absolute;right:14px;bottom:14px;background:rgba(255,255,255,.92);color:var(--ink);font-size:.78rem;padding:5px 12px;border-radius:30px;z-index:2;box-shadow:0 4px 12px rgba(0,0,0,.12)}
+.pd-play{background:linear-gradient(135deg,#3a2118,#7b4a3a);font-size:1.3rem}
+.pd-lb{position:fixed;inset:0;background:rgba(20,10,8,.92);z-index:9999;display:grid;place-items:center;cursor:zoom-out;animation:gfd .25s both}
+.pd-lb img{max-width:94vw;max-height:92vh;border-radius:12px;object-fit:contain}
+.pd-lb button{position:absolute;top:16px;right:18px;background:#fff;border:0;border-radius:50%;width:42px;height:42px;font-size:1.4rem;cursor:pointer}
+@media(max-width:860px){.pd-gal{flex-direction:column;gap:12px}.pd-gal .pd-img{width:100%}.pd-gal .pd-th{order:2;flex:none;flex-direction:row;max-height:none;width:100%;overflow-x:auto;overflow-y:hidden}.pd-gal .pd-t{width:64px;height:80px}.pd-gal .pd-img{border-radius:18px}.pd-gal .pd-nx,.pd-gal .pd-pv{width:38px;height:38px}}
+</style>
+
 </head>
 <body data-page="product">
 <a class="skip" href="#main">Skip to content</a>
@@ -753,10 +774,12 @@ function initProduct(){
 }
 function vidEl(u){const m=/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|shorts\/|embed\/))([\w-]{11})/.exec(u);if(m)return h("iframe",{src:"https://www.youtube-nocookie.com/embed/"+m[1]+"?rel=0",title:"Product video",allow:"encrypted-media; picture-in-picture",allowfullscreen:"",loading:"lazy"});if(/\.(mp4|webm|mov)(\?|$)/i.test(u))return h("video",{src:u,controls:"",playsinline:"",preload:"metadata"});return h("a",{href:u,target:"_blank",rel:"noopener",class:"pd-vl"},"Watch the video")}
 function gallery(p,tag){const im=p.images&&p.images.length?p.images:[p.img],its=[...im.map(u=>({t:"i",u})),...(p.videos||[]).map(u=>({t:"v",u}))],stage=h("div",{class:"pd-img"}),wl=wlBtn(p),th=h("div",{class:"pd-th"});let k=0,x0=0;
- const go=n=>{k=(n+its.length)%its.length;const it=its[k];stage.replaceChildren(it.t==="i"?pic(it.u,p.name+" photo "+(k+1),800,1000,false):vidEl(it.u),tag,wl);if(its.length>1)stage.append(h("button",{type:"button",class:"pd-pv","aria-label":"Previous",onclick:()=>go(k-1)},"\u2039"),h("button",{type:"button",class:"pd-nx","aria-label":"Next",onclick:()=>go(k+1)},"\u203a"));[...th.children].forEach((b,i)=>b.classList.toggle("on",i===k))};
+ const go=n=>{k=(n+its.length)%its.length;const it=its[k];stage.replaceChildren(it.t==="i"?pic(it.u,p.name+" photo "+(k+1),800,1000,false):vidEl(it.u),tag,wl);if(p.was&&p.was>p.price)stage.append(h("span",{class:"pd-save"},"Save "+Math.round((1-p.price/p.was)*100)+"%"));if(its.length>1)stage.append(h("span",{class:"pd-cnt"},(k+1)+" / "+its.length));if(its.length>1)stage.append(h("button",{type:"button",class:"pd-pv","aria-label":"Previous",onclick:()=>go(k-1)},"\u2039"),h("button",{type:"button",class:"pd-nx","aria-label":"Next",onclick:()=>go(k+1)},"\u203a"));[...th.children].forEach((b,i)=>b.classList.toggle("on",i===k))};
  its.forEach((it,i)=>th.append(h("button",{type:"button",class:"pd-t","aria-label":(it.t==="i"?"Photo ":"Video ")+(i+1),onclick:()=>go(i)},it.t==="i"?pic(it.u,"",90,112):h("span",{class:"pd-play"},"\u25b6"))));
  stage.addEventListener("touchstart",e=>x0=e.touches[0].clientX,{passive:true});stage.addEventListener("touchend",e=>{const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50&&its.length>1)go(k+(d<0?1:-1))});go(0);
+ stage.addEventListener("click",e=>{if(e.target.closest("button,a,video,iframe")||its[k].t!=="i")return;const lb=h("div",{class:"pd-lb",onclick:()=>lb.remove()},pic(its[k].u,p.name,1200,1500,false),h("button",{type:"button","aria-label":"Close"},"\u00d7"));document.body.append(lb)});
  return h("div",{class:"pd-gal"},stage,its.length>1?th:"")}
+const SAMPLE_IDS=["doGw3H_MDNI", "a6RhrlYuGAA", "H3yE_G91J0M", "pSYbWtGo1So", "KLU0scqbKQ0", "c2UOaRzrB_8", "i8RKD8wlMHI", "tRk9WKkEf7Q"];PRODUCTS.forEach((p,k)=>{if(!p.images)p.images=[p.img,...[0,1,2].map(j=>"https://unsplash.com/photos/"+SAMPLE_IDS[(k+j)%8]+"/download?force=true&w=800")]});
 const LIVE=(async()=>{try{const c=new AbortController(),t=setTimeout(()=>c.abort(),2500),r=await fetch("/api/products",{signal:c.signal});clearTimeout(t);if(!r.ok)return;const d=await r.json();if(Array.isArray(d.products)){PRODUCTS.splice(0,PRODUCTS.length,...d.products);try{cart=JSON.parse(localStorage.getItem("nova_cart")||"[]").filter(i=>PRODUCTS.some(p=>p.id===i.id)&&i.qty>0)}catch(e){}}}catch(e){}})();
 async function sendOrder(msg,payload){const w=window.open("about:blank","_blank");let oid="";try{const r=await fetch("/api/orders",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});if(r.ok)oid=(await r.json()).id||""}catch(e){}
  if(!/^\d{8,15}$/.test(CONFIG.whatsapp)){if(w)w.close();toast("WhatsApp number not configured yet (see CONFIG.whatsapp).");return false}

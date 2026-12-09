@@ -691,7 +691,8 @@ function initSEO(){
   $$('script[type="application/ld+json"]').forEach(sc=>{try{sc.textContent=sc.textContent.split("https://novacandles.online/").join(u)}catch(e){}})}
  if(CONFIG.catalogIsReal&&PAGE==="home"){const sc=document.createElement("script");sc.type="application/ld+json";
   sc.textContent=JSON.stringify({"@context":"https://schema.org","@type":"ItemList","itemListElement":PRODUCTS.map((p,k)=>({"@type":"ListItem",position:k+1,item:{"@type":"Product",name:p.name,description:p.desc,image:U(p.img,800),brand:{"@type":"Brand",name:"NOVA Candles"},offers:{"@type":"Offer",price:p.price,priceCurrency:"PKR",url:u||location.href.split("#")[0]}}}))});document.head.append(sc)}}
-init();initBulk();initSEO();
+const LIVE=(async()=>{try{const c=new AbortController(),t=setTimeout(()=>c.abort(),2500),r=await fetch("/api/products",{signal:c.signal});clearTimeout(t);if(!r.ok)return;const d=await r.json();if(Array.isArray(d.products)&&d.products.length){PRODUCTS.splice(0,PRODUCTS.length,...d.products);try{cart=JSON.parse(localStorage.getItem("nova_cart")||"[]").filter(i=>PRODUCTS.some(p=>p.id===i.id)&&i.qty>0)}catch(e){}}}catch(e){}})();
+LIVE.then(()=>{init();initBulk();initSEO();});
 </script>
 </body>
 </html>
