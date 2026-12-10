@@ -104,6 +104,24 @@ module.exports=async(req,res)=>{
    if(!ext)return send(400,{error:'Only WebP, JPG, PNG, MP4 or WebM files'});
    const buf=Buffer.isBuffer(req.body)?req.body:null;if(!buf||!buf.length)return send(400,{error:'Empty upload'});if(buf.length>4400000)return send(413,{error:'File is too big (max 4.3 MB). For a bigger video paste a YouTube link.'});
    const{put}=await import('@vercel/blob');const r=await put('nova/'+(t[0]==='v'?'v':'i')+'-'+crypto.randomBytes(5).toString('hex')+'.'+ext,buf,{access:'public',contentType:t,addRandomSuffix:true,token:BT});return send(200,{url:r.url})}
+  if(a==='migrate'&&m==='POST'){ // move photos/videos that products use from the database to Vercel Blob, delete the rest. Safe to run again until left=0.
+   const BT=find('BLOB_READ_WRITE_TOKEN');if(!BT)return send(503,{error:'Vercel Blob is not connected yet'});
+   const{put}=await import('@vercel/blob'),t0=Date.now(),used=new Set();JSON.stringify(await catalog()).replace(/\/(?:media|video)\/(\w+)/g,(_,i)=>used.add(i));
+   const map={},keys=[];for(const pat of['nova:img:*','nova:vid:*']){let cur='0';do{const r=await R('SCAN',cur,'MATCH',pat,'COUNT',200);cur=String(r[0]);for(const k of r[1])keys.push(k)}while(cur!=='0')}
+   let moved=0,removed=0,left=0;const seen=new Set();
+   for(const k of keys){const[,kind,id,part]=k.split(':');if(kind==='vid'&&part!=='m'&&used.has(id))continue;
+    if(Date.now()-t0>20000){if(!seen.has(id)){left++;seen.add(id)}continue}
+    try{
+     if(!used.has(id)){await R('DEL',k);removed++;continue}
+     if(kind==='img'){const d=await R('GET',k);if(!d){await R('DEL',k);continue}const ty=d.slice(5,d.indexOf(';')),ex=ty.split('/')[1].replace('jpeg','jpg');
+      const r=await put('nova/i-'+id+'.'+ex,Buffer.from(d.split(',')[1],'base64'),{access:'public',contentType:ty,addRandomSuffix:true,token:BT});map[id]=r.url;await R('DEL',k);moved++}
+     else{const M=JSON.parse(await R('GET','nova:vid:'+id+':m')||'null');if(!M){await R('DEL',k);continue}const ch=await R('MGET',...Array.from({length:M.total},(_,i)=>'nova:vid:'+id+':'+i));
+      if(ch.some(x=>!x)){left++;continue}const ex=M.type==='video/webm'?'webm':'mp4';
+      const r=await put('nova/v-'+id+'.'+ex,Buffer.concat(ch.map(x=>Buffer.from(x,'base64'))),{access:'public',contentType:M.type,addRandomSuffix:true,token:BT});map[id]=r.url;
+      for(let i=0;i<M.total;i++)await R('DEL','nova:vid:'+id+':'+i);await R('DEL','nova:vid:'+id+':m');moved++}
+    }catch(e){left++}}
+   if(Object.keys(map).length){const v=await R('GET','nova:products');if(v){await R('SET','nova:products',v.replace(/\/(?:media|video)\/(\w+)\.\w+/g,(x,i)=>map[i]||x))}}
+   return send(200,{moved,removed,left})}
   if(a==='cleanup'&&m==='POST'){ // delete photos/videos stored in the database that no saved product uses (frees memory)
    const used=new Set();JSON.stringify(await catalog()).replace(/\/(?:media|video)\/(\w+)/g,(_,i)=>used.add(i));let n=0;
    for(const pat of['nova:img:*','nova:vid:*']){let cur='0';do{const r=await R('SCAN',cur,'MATCH',pat,'COUNT',200);cur=String(r[0]);for(const k of r[1]){if(!used.has(k.split(':')[2])){await R('DEL',k);n++}}}while(cur!=='0')}
