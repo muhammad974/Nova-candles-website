@@ -52,9 +52,9 @@ module.exports=async(req,res)=>{
  try{
   if(a==='login'&&m==='POST'){
    if(!process.env.ADMIN_PASSWORD||!process.env.ADMIN_USERNAME)return send(500,{error:'ADMIN_USERNAME / ADMIN_PASSWORD are not set in Vercel'});
-   const k='nova:rl:'+ip(req),n=await R('INCR',k);if(n===1)await R('EXPIRE',k,900);if(n>8)return send(429,{error:'Too many attempts. Try again in 15 minutes.'});
+   const k='nova:rl:'+ip(req);let n=0;try{n=await R('INCR',k);if(n===1)await R('EXPIRE',k,900)}catch(e){}if(n>8)return send(429,{error:'Too many attempts. Try again in 15 minutes.'});
    if(!same(body.username||'',process.env.ADMIN_USERNAME)|!same(body.password||'',process.env.ADMIN_PASSWORD))return send(401,{error:'Wrong username or password'});
-   await R('DEL',k);return send(200,{token:sign({u:body.username,exp:Date.now()+12*36e5})})}
+   try{await R('DEL',k)}catch(e){}return send(200,{token:sign({u:body.username,exp:Date.now()+12*36e5})})}
   if(a==='products'&&m==='GET'){
    if(req.query.seed&&authed())return send(200,{products:seed});const all=req.query.all&&authed();let l=await catalog();if(!all)l=l.filter(p=>!p.hidden);
    res.setHeader('Cache-Control',all?'no-store':'s-maxage=20, stale-while-revalidate=60');return send(200,{products:l})}
@@ -98,6 +98,16 @@ module.exports=async(req,res)=>{
    await R('SET','nova:products',JSON.stringify(l));return send(200,{products:l})}
   if(a==='image'&&m==='POST'){const d=String(body.data||'');if(!/^data:image\/(webp|jpeg|png);base64,/.test(d)||d.length>900000)return send(400,{error:'Image too large or invalid'});
    const id=crypto.randomBytes(6).toString('hex');await R('SET','nova:img:'+id,d);return send(200,{url:'/media/'+id+'.'+d.slice(11,d.indexOf(';')).replace('jpeg','jpg')})}
+  if(a==='blobup'&&m==='POST'){ // photo/video upload to Vercel Blob (raw bytes, Content-Type must be application/octet-stream, real type in ?t=)
+   const BT=find('BLOB_READ_WRITE_TOKEN');if(!BT)return send(503,{error:'blob-off'});
+   const t=String(req.query.t||''),ext={'image/webp':'webp','image/jpeg':'jpg','image/png':'png','video/mp4':'mp4','video/webm':'webm'}[t];
+   if(!ext)return send(400,{error:'Only WebP, JPG, PNG, MP4 or WebM files'});
+   const buf=Buffer.isBuffer(req.body)?req.body:null;if(!buf||!buf.length)return send(400,{error:'Empty upload'});if(buf.length>4400000)return send(413,{error:'File is too big (max 4.3 MB). For a bigger video paste a YouTube link.'});
+   const{put}=await import('@vercel/blob');const r=await put('nova/'+(t[0]==='v'?'v':'i')+'-'+crypto.randomBytes(5).toString('hex')+'.'+ext,buf,{access:'public',contentType:t,addRandomSuffix:true,token:BT});return send(200,{url:r.url})}
+  if(a==='cleanup'&&m==='POST'){ // delete photos/videos stored in the database that no saved product uses (frees memory)
+   const used=new Set();JSON.stringify(await catalog()).replace(/\/(?:media|video)\/(\w+)/g,(_,i)=>used.add(i));let n=0;
+   for(const pat of['nova:img:*','nova:vid:*']){let cur='0';do{const r=await R('SCAN',cur,'MATCH',pat,'COUNT',200);cur=String(r[0]);for(const k of r[1]){if(!used.has(k.split(':')[2])){await R('DEL',k);n++}}}while(cur!=='0')}
+   return send(200,{removed:n})}
   if(a==='video'&&m==='POST'){const id=String(body.id||''),n=+body.n,t=+body.total,d=String(body.data||'');
    if(!/^[a-f0-9]{12}$/.test(id)||!(t>=1&&t<=10)||!(n>=0&&n<t)||!/^[A-Za-z0-9+/=]+$/.test(d)||d.length>520000)return send(400,{error:'Invalid video chunk'});
    const type=body.type==='video/webm'?'video/webm':'video/mp4';await R('SET','nova:vid:'+id+':'+n,d);await R('SET','nova:vid:'+id+':m',JSON.stringify({total:t,type}));
