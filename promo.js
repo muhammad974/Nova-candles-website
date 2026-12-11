@@ -1,7 +1,7 @@
 /* NOVA Candles: welcome offer popup (10% off with NOVA10).
    Shown once per visitor (again after 7 days). The code is remembered so checkout fills it in. */
 (function () {
-  var CODE = "NOVA10", KEY = "nova_promo_seen", DAYS = 7, DELAY = 2500;
+  var CODE = "NOVA10", KEY = "nova_promo_seen", DAYS = 7, DELAY = 0;
   var ls = {
     get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
     set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
