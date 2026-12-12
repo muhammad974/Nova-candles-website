@@ -625,7 +625,9 @@ const save=()=>{try{localStorage.setItem("nova_cart",JSON.stringify(cart))}catch
 const P=id=>PRODUCTS.find(p=>p.id===id);
 const priceOf=(p,v)=>(p.sizes&&p.sizes[v]!=null)?p.sizes[v]:p.price;
 const unit=i=>priceOf(P(i.id),i.variant);
-function addCart(id,variant,qty=1){qty=Math.max(1,Math.min(20,parseInt(qty)||1));const f=cart.find(i=>i.id===id&&i.variant===variant);if(f)f.qty=Math.min(20,f.qty+qty);else cart.push({id,variant,qty});save();renderCart();openDrawer()}
+function fbTrack(e,d,o){try{if(window.fbq)fbq("track",e,d,o)}catch(x){}}
+let icSent=0;const ckv=n=>(document.cookie.match(new RegExp("(?:^|; )"+n+"=([^;]*)"))||[])[1]||"";
+function addCart(id,variant,qty=1){qty=Math.max(1,Math.min(20,parseInt(qty)||1));const f=cart.find(i=>i.id===id&&i.variant===variant);if(f)f.qty=Math.min(20,f.qty+qty);else cart.push({id,variant,qty});fbTrack("AddToCart",{content_ids:[String(id)],content_type:"product",content_name:(P(id)||{}).name,value:unit({id,variant})*qty,currency:"PKR",contents:[{id:String(id),quantity:qty}]});save();renderCart();openDrawer()}
 function delFee(city,pay){const c=CONFIG.delivery.charges[pay==="Cash on Delivery"?"cod":"online"];return city==="Karachi"?c.Karachi:c.default}
 function delText(){const c=CONFIG.delivery.charges,R=n=>"Rs. "+n;return"Delivery is "+R(c.cod.Karachi)+" in Karachi and "+R(c.cod.default)+" in the rest of Pakistan with Cash on Delivery. Pay online via EasyPaisa or bank transfer and delivery is "+R(c.online.Karachi)+" in Karachi and "+R(c.online.default)+" elsewhere."}
 const COUPONS={NOVA10:10};let coupon="";
@@ -656,7 +658,7 @@ function renderSummary(){const si=$("#sumItems");if(!si)return;si.replaceChildre
 function closeAll(){$$(".dr,.mn,.mo,.sbp,.bk").forEach(e=>e.classList.remove("on"));document.body.classList.remove("lock")}
 function openPanel(el){closeAll();el.classList.add("on");document.body.classList.add("lock");if(!el.classList.contains("mo"))$("#bk").classList.add("on");setTimeout(()=>el.querySelector("button,input")?.focus({preventScroll:true}),60)}
 const openDrawer=()=>{openPanel($("#dr"))};
-function showView(v){closeAll();["main","checkout","policy","thanks"].forEach(x=>$("#"+x).classList.toggle("on",x===v));scrollTo(0,0);if(v==="checkout")renderSummary()}
+function showView(v){closeAll();["main","checkout","policy","thanks"].forEach(x=>$("#"+x).classList.toggle("on",x===v));scrollTo(0,0);if(v==="checkout"){renderSummary();if(cart.length&&!icSent){icSent=1;fbTrack("InitiateCheckout",{content_ids:cart.map(i=>String(i.id)),content_type:"product",contents:cart.map(i=>({id:String(i.id),quantity:i.qty})),num_items:cart.reduce((n,i)=>n+i.qty,0),value:cart.reduce((s,i)=>s+unit(i)*i.qty,0),currency:"PKR"})}}}
 function goSection(id){showView("main");setTimeout(()=>document.getElementById(id)?.scrollIntoView({behavior:reduce?"auto":"smooth"}),30)}
 
 /* ===== PRODUCTS ===== */
@@ -684,14 +686,15 @@ async function placeOrder(){const f=$("#cf");let ok=true;
  if($("#cp").value.trim()&&!coupon){applyCp();if(!coupon)return toast("Please check your coupon code, or clear it.")}
  const v=id=>$("#"+id).value.trim(),city=$("#ct").value==="Other"?v("ocity"):$("#ct").value,t=totals($("#ct").value),pay=$("input[name=pay]:checked").value;
  const lines=cart.map(i=>({id:i.id,name:P(i.id).name,variant:i.variant||"",qty:i.qty,price:unit(i)}));
- const payload={items:cart.map(i=>({id:i.id,variant:i.variant,qty:i.qty})),pay,coupon,customer:{name:v("fn"),phone:v("ph"),city,address:v("ad"),landmark:v("lm"),email:v("em"),gift:v("gm"),instructions:v("di"),custom:v("cr")}};
+ const payload={items:cart.map(i=>({id:i.id,variant:i.variant,qty:i.qty})),pay,coupon,fbp:ckv("_fbp"),fbc:ckv("_fbc"),customer:{name:v("fn"),phone:v("ph"),city,address:v("ad"),landmark:v("lm"),email:v("em"),gift:v("gm"),instructions:v("di"),custom:v("cr")}};
  const label=btn.textContent;btn.disabled=true;btn.textContent="Placing your order...";
  try{
   const r=await fetch("/api/orders",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
   const j=await r.json().catch(()=>({}));
   if(!r.ok||!j.id){toast(j.error==="Too many orders"?"Too many orders from this connection. Please try again later.":"We could not place your order. Please check your details and try again.");return}
   const o={id:j.id,t:Date.now(),name:v("fn"),phone:v("ph"),city,address:v("ad"),pay,lines,sub:t.sub,del:t.del,cod:t.cod,disc:t.disc,coupon,total:j.total!=null?j.total:t.total,items:cart.map(i=>({id:i.id,variant:i.variant,qty:i.qty}))};
-  cart.length=0;coupon="";$("#cp").value="";$("#cpm").textContent="";save();renderCart();
+  try{if(window.fbq)fbq("track","Purchase",{value:o.total,currency:"PKR",content_type:"product",content_ids:o.items.map(i=>String(i.id)),contents:o.items.map(i=>({id:String(i.id),quantity:i.qty})),num_items:o.items.reduce((n,i)=>n+i.qty,0)},{eventID:o.id})}catch(e){}
+  icSent=0;cart.length=0;coupon="";$("#cp").value="";$("#cpm").textContent="";save();renderCart();
   saveOrder({id:o.id,t:o.t,items:o.items,total:o.total,city,pay,name:o.name});
   try{sessionStorage.setItem("nova_last",JSON.stringify(o))}catch(e){}
   renderThanks(o);showView("thanks");try{history.replaceState(null,"","#thanks")}catch(e){}

@@ -45,6 +45,15 @@ async function pushOne(sub,payload,vp){
 async function notify(o,test){const all=await R('HGETALL','nova:push')||[];if(all.length<2)return 0;const vp=await vapid(),n=o?o.items.reduce((a,i)=>a+i.qty,0):0,
  payload=JSON.stringify(test?{title:'Test notification',body:'Order alerts are working on this phone.',url:'/admin.html',tag:'nova-test'}:{title:'New order '+o.id+': Rs. '+o.total.toLocaleString('en-PK'),body:o.c.name+', '+o.c.city+', '+n+' item'+(n>1?'s':''),url:'/admin.html#orders',tag:'order-'+o.id});let sent=0;
  await Promise.all(all.filter((_,i)=>i%2===0).map(async(k,i)=>{try{const sub=JSON.parse(all[i*2+1]),st=await pushOne(sub,payload,vp);if(st>=200&&st<300)sent++;else if(st===404||st===410)await R('HDEL','nova:push',k)}catch(e){}}));return sent}
+
+// ---- Meta Conversions API: sends the Purchase from the server (needs META_CAPI_TOKEN in Vercel) ----
+const sha=v=>v?crypto.createHash('sha256').update(String(v).trim().toLowerCase()).digest('hex'):undefined;
+async function capi(o,req,b){const tok=process.env.META_CAPI_TOKEN;if(!tok)return;
+ let ph=String(o.c.phone||'').replace(/\D/g,'');if(ph.startsWith('0'))ph='92'+ph.slice(1);
+ const nm=String(o.c.name||'').trim().split(/\s+/),ud={ph:ph?[sha(ph)]:undefined,em:o.c.email?[sha(o.c.email)]:undefined,fn:sha(nm[0]),ln:nm.length>1?sha(nm.slice(1).join(' ')):undefined,ct:sha(String(o.c.city||'').replace(/[^a-z]/gi,'')),country:sha('pk'),external_id:ph?[sha(ph)]:undefined,client_ip_address:ip(req)!=='x'?ip(req):undefined,client_user_agent:req.headers['user-agent']||undefined,fbp:clean(b.fbp||'',120)||undefined,fbc:clean(b.fbc||'',200)||undefined},
+  ev={event_name:'Purchase',event_time:Math.floor(Date.now()/1000),event_id:o.id,event_source_url:req.headers.referer||'https://novacandles.online/',action_source:'website',user_data:ud,custom_data:{value:o.total,currency:'PKR',content_type:'product',content_ids:o.items.map(i=>String(i.id)),contents:o.items.map(i=>({id:String(i.id),quantity:i.qty,item_price:i.price})),num_items:o.items.reduce((n,i)=>n+i.qty,0),order_id:o.id}},
+  body={data:[ev],access_token:tok};if(process.env.META_TEST_CODE)body.test_event_code=process.env.META_TEST_CODE;
+ try{const r=await fetch('https://graph.facebook.com/'+(process.env.META_PIXEL_ID||'1138346595671233')+'/events',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});return r.status}catch(e){}}
 module.exports=async(req,res)=>{
  const a=req.query.a,m=req.method,body=req.body&&typeof req.body==='object'?req.body:{};
  const send=(c,o)=>{res.status(c).setHeader('Content-Type','application/json');res.end(JSON.stringify(o))};
@@ -80,7 +89,7 @@ module.exports=async(req,res)=>{
    const id='NV-'+String(await R('INCR','nova:seq')+1000);
    const o={id,t:Date.now(),status:'New',payment:'Pending',pay,items,sub,del,fee,disc,coupon:disc?cp:'',total:sub-disc+del+fee,tracking:'',note:'',
     c:{name:clean(c.name,80),phone:clean(c.phone,30),email:clean(c.email,80),city:clean(c.city,60),address:clean(c.address,300),landmark:clean(c.landmark,120),gift:clean(c.gift,300),instructions:clean(c.instructions,300),custom:clean(c.custom,300)}};
-   await R('HSET','nova:orders',id,JSON.stringify(o));try{await Promise.race([notify(o),new Promise(r=>setTimeout(r,4500))])}catch(e){}return send(200,{id,total:o.total})}
+   await R('HSET','nova:orders',id,JSON.stringify(o));try{await Promise.race([Promise.all([notify(o),capi(o,req,body)]),new Promise(r=>setTimeout(r,4500))])}catch(e){}return send(200,{id,total:o.total})}
   if(!authed())return send(401,{error:'Please log in'});
   if(a==='push'&&m==='POST'){if(body.test)return send(200,{sent:await notify(null,true)});const s=body.subscription||{};if(!/^https:\/\//.test(s.endpoint||'')||!s.keys||!s.keys.p256dh||!s.keys.auth)return send(400,{error:'Invalid subscription'});
    if(((await R('HLEN','nova:push'))||0)>=20)return send(400,{error:'Too many devices'});await R('HSET','nova:push',sid(s.endpoint),JSON.stringify({endpoint:clean(s.endpoint,700),keys:{p256dh:clean(s.keys.p256dh,200),auth:clean(s.keys.auth,100)},t:Date.now()}));return send(200,{ok:true})}

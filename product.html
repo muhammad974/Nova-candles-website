@@ -586,7 +586,8 @@ const save=()=>{try{localStorage.setItem("nova_cart",JSON.stringify(cart))}catch
 const P=id=>PRODUCTS.find(p=>p.id===id);
 const priceOf=(p,v)=>(p.sizes&&p.sizes[v]!=null)?p.sizes[v]:p.price;
 const unit=i=>priceOf(P(i.id),i.variant);
-function addCart(id,variant,qty=1){qty=Math.max(1,Math.min(20,parseInt(qty)||1));const f=cart.find(i=>i.id===id&&i.variant===variant);if(f)f.qty=Math.min(20,f.qty+qty);else cart.push({id,variant,qty});save();renderCart();openDrawer()}
+function fbTrack(e,d,o){try{if(window.fbq)fbq("track",e,d,o)}catch(x){}}
+function addCart(id,variant,qty=1){qty=Math.max(1,Math.min(20,parseInt(qty)||1));const f=cart.find(i=>i.id===id&&i.variant===variant);if(f)f.qty=Math.min(20,f.qty+qty);else cart.push({id,variant,qty});fbTrack("AddToCart",{content_ids:[String(id)],content_type:"product",content_name:(P(id)||{}).name,value:unit({id,variant})*qty,currency:"PKR",contents:[{id:String(id),quantity:qty}]});save();renderCart();openDrawer()}
 function delFee(city,pay){const c=CONFIG.delivery.charges[pay==="Cash on Delivery"?"cod":"online"];return city==="Karachi"?c.Karachi:c.default}
 function delText(){const c=CONFIG.delivery.charges,R=n=>"Rs. "+n;return"Delivery is "+R(c.cod.Karachi)+" in Karachi and "+R(c.cod.default)+" in the rest of Pakistan with Cash on Delivery. Pay online via EasyPaisa or bank transfer and delivery is "+R(c.online.Karachi)+" in Karachi and "+R(c.online.default)+" elsewhere."}
 function totals(city,pay){pay=pay||$("input[name=pay]:checked")?.value||"Cash on Delivery";const sub=cart.reduce((s,i)=>s+unit(i)*i.qty,0),d=CONFIG.delivery;let del=0;if(cart.length&&city){del=delFee(city,pay);if(d.freeOver!=null&&sub>=d.freeOver)del=0}
@@ -778,7 +779,7 @@ function initProduct(){
  const upd=()=>{priceEl.textContent=money(priceOf(p,v));totEl.textContent=money(priceOf(p,v)*q);qs.textContent=q;bump(priceEl)};
  const szs=h("div",{class:"pd-sz",role:"radiogroup","aria-label":"Choose size"},p.variants.map(x=>{const b=h("button",{type:"button",role:"radio","aria-checked":String(x===v),class:"pd-s"+(x===v?" on":""),onclick:()=>{v=x;[...szs.children].forEach(c=>{c.classList.toggle("on",c===b);c.setAttribute("aria-checked",String(c===b))});upd()}},h("b",{},x),h("small",{},money(priceOf(p,x))));return b}));
  const spec=[p.fragrance&&"Fragrance: "+p.fragrance,p.wax&&"Wax: "+p.wax].filter(Boolean).join(" | ");
- root.append(h("div",{class:"pd"},
+ fbTrack("ViewContent",{content_ids:[String(p.id)],content_type:"product",content_name:p.name,value:p.price,currency:"PKR"});root.append(h("div",{class:"pd"},
   gallery(p,h("span",{class:"pd-tag"},CATL[p.cat]||"Candle")),
   h("div",{class:"pd-info"},h("span",{class:"lab"},"NOVA CANDLES"),h("h1",{},p.name),
    h("div",{class:"pd-price"},priceEl,p.was?h("s",{},money(p.was)):"",p.variants.length?h("small",{},"price varies by size"):""),
