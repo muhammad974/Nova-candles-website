@@ -1,13 +1,11 @@
 /* NOVA Candles: welcome offer popup (10% off with NOVA10).
-   Shown once per visitor (again after 7 days). The code is remembered so checkout fills it in. */
+   Shown every time the home page opens. The code is remembered so checkout fills it in. */
 (function () {
-  var CODE = "NOVA10", KEY = "nova_promo_seen", DAYS = 7, DELAY = 0;
+  var CODE = "NOVA10";
   var ls = {
     get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
     set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   };
-  var seen = parseInt(ls.get(KEY) || "0", 10);
-  if (seen && Date.now() - seen < DAYS * 864e5) return;
 
   var css = document.createElement("style");
   css.textContent =
@@ -15,7 +13,7 @@
     ".np-ov.on{opacity:1}" +
     ".np{position:relative;display:grid;grid-template-columns:.9fr 1.1fr;width:min(760px,100%);max-height:94vh;overflow:auto;background:var(--white,#fffdfb);border-radius:26px;box-shadow:0 30px 80px rgba(60,30,25,.35);transform:translateY(24px) scale(.97);transition:transform .4s cubic-bezier(.2,.8,.2,1);font-family:var(--sans,'Poppins',sans-serif);color:var(--ink,#3b2f2f)}" +
     ".np-ov.on .np{transform:none}" +
-    ".np-img{background:#f6e4e1 center/cover no-repeat;min-height:100%;position:relative}" +
+    ".np-img{background:#f6e4e1 center 40%/cover no-repeat;min-height:100%;position:relative}" +
     ".np-img:after{content:'';position:absolute;inset:0;background:linear-gradient(160deg,rgba(255,255,255,0) 40%,rgba(59,47,47,.28))}" +
     ".np-badge{position:absolute;left:16px;bottom:16px;z-index:1;background:#fff;color:var(--ink,#3b2f2f);border-radius:50%;width:84px;height:84px;display:grid;place-items:center;text-align:center;font-family:var(--serif,'Cormorant Garamond',serif);font-weight:700;font-size:1.9rem;line-height:.9;box-shadow:0 10px 24px rgba(0,0,0,.2)}" +
     ".np-badge small{display:block;font-family:var(--sans,sans-serif);font-size:.6rem;font-weight:600;letter-spacing:.14em;margin-top:2px}" +
@@ -32,7 +30,9 @@
     ".np-no{border:0;background:none;color:var(--soft,#7a6a66);font:500 .8rem var(--sans,sans-serif);cursor:pointer;text-decoration:underline;padding:4px;align-self:center}" +
     ".np-x{position:absolute;top:12px;right:12px;z-index:2;width:38px;height:38px;border:0;border-radius:50%;background:rgba(255,255,255,.92);color:var(--ink,#3b2f2f);font-size:1.4rem;line-height:1;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.15)}" +
     ".np-fine{font-size:.7rem!important;opacity:.8;text-align:center}" +
-    "@media(max-width:640px){.np{grid-template-columns:1fr}.np-img{min-height:150px;height:150px}.np-badge{width:66px;height:66px;font-size:1.5rem;left:14px;bottom:-22px;top:auto}.np-body{padding:34px 22px 22px}.np h2{font-size:2rem}}" +
+    "@media(max-width:640px){.np{grid-template-columns:1fr}.np-img{min-height:210px;height:210px;background-position:center 42%}.np-badge{width:64px;height:64px;font-size:1.45rem;left:14px;bottom:-24px;top:auto}.np-body{padding:34px 22px 22px}.np h2{font-size:2rem}}" +
+    "@media(max-width:640px) and (max-height:660px){.np-img{min-height:130px;height:130px}.np-body{padding:30px 20px 16px;gap:9px}.np h2{font-size:1.7rem}.np p{font-size:.84rem;line-height:1.5}.np-go{padding:12px 20px}}" +
+    ".np:focus{outline:none}" +
     "@media(prefers-reduced-motion:reduce){.np-ov,.np{transition:none}}";
 
   function build() {
@@ -46,7 +46,7 @@
     ov.innerHTML =
       '<div class="np">' +
       '<button class="np-x" type="button" aria-label="Close">×</button>' +
-      '<div class="np-img" style="background-image:url(images/products/lavender-flower-gel-candle.jpg)"><div class="np-badge"><span>10%<small>OFF</small></span></div></div>' +
+      '<div class="np-img" style="background-image:url(images/promo-strawberry-ice-latte.webp)"><div class="np-badge"><span>10%<small>OFF</small></span></div></div>' +
       '<div class="np-body">' +
       '<span class="np-lab">WELCOME GIFT</span>' +
       '<h2>Get 10% off your first order</h2>' +
@@ -56,6 +56,7 @@
       '<button class="np-no" type="button">No thanks</button>' +
       '</div></div>';
     document.body.appendChild(ov);
+    var prevOv = document.body.style.overflow; document.body.style.overflow = "hidden";
     var prev = document.activeElement;
     requestAnimationFrame(function () { ov.classList.add("on"); });
 
@@ -63,6 +64,7 @@
     function close() {
       ov.classList.remove("on");
       document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = prevOv;
       setTimeout(function () { ov.remove(); if (prev && prev.focus) try { prev.focus(); } catch (e) {} }, 350);
     }
     function onKey(e) { if (e.key === "Escape") close(); }
@@ -82,10 +84,8 @@
       save();
       if (/allcandles\.html$/.test(location.pathname)) { e.preventDefault(); close(); }
     });
-    ov.querySelector(".np-x").focus();
-    ls.set(KEY, String(Date.now()));
+    var box = ov.querySelector(".np"); box.setAttribute("tabindex", "-1"); box.focus({ preventScroll: true });
   }
 
-  function start() { setTimeout(build, DELAY); }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+  if (document.body) build(); else document.addEventListener("DOMContentLoaded", build);
 })();

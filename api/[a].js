@@ -92,7 +92,7 @@ module.exports=async(req,res)=>{
    if(body.tracking!=null)o.tracking=clean(body.tracking,120);if(body.note!=null)o.note=clean(body.note,600);
    await R('HSET','nova:orders',o.id,JSON.stringify(o));return send(200,{order:o})}
   if(a==='orders'&&m==='DELETE'){await R('HDEL','nova:orders',String(req.query.id||''));return send(200,{ok:true})}
-  if(a==='products'&&m==='PUT'){const l=(Array.isArray(body.products)?body.products:[]).slice(0,500).map(p=>({id:+p.id,name:clean(p.name,120),cat:clean(p.cat,20),price:+p.price||0,was:p.was?+p.was:null,best:!!p.best,isNew:!!p.isNew,hidden:!!p.hidden,
+  if(a==='products'&&m==='PUT'){const l=(Array.isArray(body.products)?body.products:[]).slice(0,500).map(p=>({id:+p.id,name:clean(p.name,120),cat:clean(p.cat,20),price:+p.price||0,was:p.was?+p.was:null,best:!!p.best,isNew:!!p.isNew,hidden:!!p.hidden,gift:!!p.gift,
     variants:Array.isArray(p.variants)?p.variants.map(x=>clean(x,30)).filter(Boolean):[],sizes:p.sizes&&typeof p.sizes==='object'?Object.fromEntries(Object.entries(p.sizes).map(([k,v])=>[clean(k,30),+v||0])):null,
     img:clean(p.img,300),images:Array.isArray(p.images)?p.images.map(x=>clean(x,300)).filter(x=>/^(\/media\/|images\/|https?:)/.test(x)).slice(0,8):[],videos:Array.isArray(p.videos)?p.videos.map(x=>clean(x,300)).filter(x=>/^(\/video\/[\w.-]+|videos\/[\w.-]+|https?:\/\/.+)$/.test(x)).slice(0,3):[],fragrance:clean(p.fragrance,80),size:clean(p.size,60),wax:clean(p.wax,60),stock:clean(p.stock,80),desc:clean(p.desc,800)})).filter(p=>p.id&&p.name);
    await R('SET','nova:products',JSON.stringify(l));return send(200,{products:l})}
